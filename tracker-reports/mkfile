@@ -2,7 +2,7 @@ MKSHELL=rc
 DICTS=dicts
 ROLLUPS=rollups
 
-WAVES=tracker-alfa/001 tracker-bravo/001 tracker-bravo/002 tracker-bravo/003 tracker-bravo/004 tracker-bravo/005 tracker-bravo/006 tracker-bravo/007 tracker-bravo/008 tracker-bravo/009
+WAVES=tracker-alfa/001 tracker-bravo/001 tracker-bravo/002 tracker-bravo/003 tracker-bravo/004 tracker-bravo/005 tracker-bravo/006 tracker-bravo/007 tracker-bravo/008 tracker-bravo/009 tracker-bravo/010
 REPORT=`{ls cmd/report/*.go}
 
 all:V: ${WAVES:%=out/%/report.pdf}
@@ -11,6 +11,9 @@ out/%/report.typ: ../data/%/$ROLLUPS/stats.tsv ../data/%/$ROLLUPS/nets.tsv ../da
 	mkdir -p out/$stem
 	go run ./cmd/report --dicts ../data/$stem/$DICTS --rollups ../data/$stem/$ROLLUPS --prose prose/$stem > $target
 
+# The PDF. typst's root is the repository, so the report source can import
+# /tracker-reports/report.typ. The PDF is dated to the wave's field end, so a rebuild
+# gives the same bytes. Libre Franklin is the fallback when the Klim order is not unpacked.
 KLIM=../fonts/Klim-Order-26050707/OTF
 FONTPATHS=`{echo --font-path Libre-Franklin/OTF; if(test -d $KLIM) echo --font-path $KLIM}
 
@@ -22,6 +25,7 @@ out/%/report.pdf: out/%/report.typ report.typ assets/sparkles-and-stripes.svg
 clean:V:
 	for(w in $WAVES) rm -f out/$w/report.typ out/$w/report.pdf
 
+# Needs the fonts unpacked: the fallback font changes the PDF's bytes.
 check:V:
 	mk clean && mk all
 	changed=`{git status --short -- out}

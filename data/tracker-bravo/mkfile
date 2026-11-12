@@ -2,10 +2,12 @@ MKSHELL=rc
 DICTS=dicts
 ROLLUPS=rollups
 
-WAVES=001 002 003 004 005 006 007 008 009
+WAVES=001 002 003 004 005 006 007 008 009 010
 
+# Every two adjacent waves make a pool, named by its members, under pooled/.
 POOLS=`{echo $WAVES | u awk '{for(i=1;i<NF;i++) print $i"+"$(i+1)}'}
 
+# A pool's dictionaries are targets of all, so that mk after clean remakes them.
 POOLDICT=stems.tsv items.tsv options.tsv netdefs.tsv banner.tsv metric_labels.tsv recodes.tsv
 
 all:V: ${WAVES:%=%/$ROLLUPS/stats.tsv} ${POOLS:%=pooled/%/$ROLLUPS/stats.tsv} `{for(p in $POOLS) for(f in $POOLDICT) echo pooled/$p/$DICTS/$f}
@@ -28,6 +30,8 @@ RAW_008=008/raws/OmnibusW1_Oct2026_ATHENA/OmnibusW1_Oct2026_ATHENA.csv
 CODEBOOK_008=008/raws/OmnibusW1_Oct2026_ATHENA/OmnibusW1_Oct2026_ATHENA_Codebook.xlsx
 RAW_009=009/raws/OmnibusW2_Oct2026_ATHENA/OmnibusW2_Oct2026_ATHENA.csv
 CODEBOOK_009=009/raws/OmnibusW2_Oct2026_ATHENA/OmnibusW2_Oct2026_ATHENA_Codebook.xlsx
+RAW_010=010/raws/OmnibusW1_Nov2026_ATHENA/OmnibusW1_Nov2026_ATHENA.csv
+CODEBOOK_010=010/raws/OmnibusW1_Nov2026_ATHENA/OmnibusW1_Nov2026_ATHENA_Codebook.xlsx
 
 001/codebook.tsv: $CODEBOOK_001 codebook.R
 	u Rscript codebook.R --xlsx $CODEBOOK_001 --tsv $target
@@ -55,6 +59,9 @@ CODEBOOK_009=009/raws/OmnibusW2_Oct2026_ATHENA/OmnibusW2_Oct2026_ATHENA_Codebook
 
 009/codebook.tsv: $CODEBOOK_009 codebook.R
 	u Rscript codebook.R --xlsx $CODEBOOK_009 --tsv $target
+
+010/codebook.tsv: $CODEBOOK_010 codebook.R
+	u Rscript codebook.R --xlsx $CODEBOOK_010 --tsv $target
 
 001/$ROLLUPS/responses.tsv: $RAW_001 001/codebook.tsv 001/responses.sql responses.rc
 	mkdir -p 001/$ROLLUPS
@@ -92,6 +99,12 @@ CODEBOOK_009=009/raws/OmnibusW2_Oct2026_ATHENA/OmnibusW2_Oct2026_ATHENA_Codebook
 	mkdir -p 009/$ROLLUPS
 	rc ./responses.rc 009 $RAW_009 $target
 
+010/$ROLLUPS/responses.tsv: $RAW_010 010/codebook.tsv 010/responses.sql responses.rc
+	mkdir -p 010/$ROLLUPS
+	rc ./responses.rc 010 $RAW_010 $target
+
+# The rollups. The pattern matches a numbered directory only, so that a pool's rollups/
+# does not match this rule.
 ^([0-9]+)/$ROLLUPS/(stats|nets|weights|wave)\.tsv:R: \1/$ROLLUPS/responses.tsv \1/$DICTS/items.tsv \1/$DICTS/options.tsv \1/$DICTS/netdefs.tsv \1/$DICTS/recodes.tsv rollups.R
 	u Rscript rollups.R $stem1
 
@@ -107,6 +120,7 @@ clean:V:
 	for(w in $WAVES) rm -f $w/$ROLLUPS/^(responses.tsv stats.tsv nets.tsv weights.tsv wave.tsv)
 	for(p in $POOLS) rm -rf pooled/$p/$ROLLUPS pooled/$p/$DICTS
 
+# What the build writes, which check in ../study.mk compares.
 BUILT=`{for(w in $WAVES) echo $w/$ROLLUPS $w/codebook.tsv; for(p in $POOLS) echo pooled/$p}
 
 <../study.mk
