@@ -14,7 +14,7 @@ Usage:
 writes <wave>/rollups/stats.tsv, nets.tsv, weights.tsv and wave.tsv.
 
 With members, <wave> is a POOL of those wave directories: their responses.tsv are stacked
-into <wave>/rollups/responses.tsv first (see the pool section), and the run proceeds on that
+into <wave>/rollups/responses.tsv first, keeping the columns they share, and the run proceeds on that
 file exactly as for a wave, so a pool's rollups are a pure function of its own files.
 
 Options:
@@ -70,9 +70,16 @@ if (length(MEMBERS)) {
     list(id = basename(m), d = d, n = nrow(d),
          neff = sum(d$weight_ath)^2 / sum(d$weight_ath^2))
   })
-  cols <- lapply(parts, function(p) names(p$d))
-  if (!all(vapply(cols, identical, logical(1), cols[[1]])))
-    stop("rollups.R: the members' responses.tsv columns differ; a pool needs one schema")
+  # We keep the columns that all the members have, in the last member's order. We leave
+  # out an item that we asked in only one wave. The pool's dictionaries list the items
+  # that we report for it.
+  cols <- Reduce(intersect, rev(lapply(parts, function(p) names(p$d))))
+  for (p in parts) {
+    gone <- setdiff(names(p$d), cols)
+    if (length(gone))
+      message(sprintf("pool: leaving out %s, which only %s has", paste(gone, collapse = ", "), p$id))
+  }
+  parts <- lapply(parts, function(p) { p$d <- p$d[cols]; p })
   n_pool <- sum(vapply(parts, function(p) p$n, numeric(1)))
   neff_all <- sum(vapply(parts, function(p) p$neff, numeric(1)))
   stacked <- do.call(rbind, lapply(parts, function(p) {
@@ -102,6 +109,10 @@ opts$bucket_ord <- as.integer(opts$bucket_ord)
 demo_cols <- c("submission_id", "sex", "party_id", "age_band", "ethnicity",
                "educ_band", "income_band", "metro")
 n <- nrow(wide)
+
+absent <- setdiff(c(demo_cols, items$item), names(wide))
+if (length(absent))
+  stop(sprintf("rollups.R: %s has no column for: %s", RESPONSES, paste(absent, collapse = ", ")))
 
 for (i in seq_len(nrow(items))) {
   it <- items$item[i]

@@ -16,6 +16,8 @@ rotate response scales between forward and reverse order, with "Not sure" or
 equivalent options always last. We do not force responses on any items;
 respondents are free to skip.
 
+In the wave fielded November 20–24, 2026, we added two questions after these: whether respondents use AI chatbots, and how often they use the internet.
+
 ## Sample
 
 We survey US adults aged 18 and over living in households, with a probability sample drawn from a household panel. We target 1,000 completed interviews per base wave.
@@ -154,7 +156,7 @@ For each question, we may also report totals and nets: A total is the weighted s
 Alongside the weighted shares, we also report the unweighted count of respondents for each share and the unweighted base of each group.
 
 For a pool we report the same figures over the two waves as one sample, with its
-own sample size, effective sample size and margin.
+own sample size, effective sample size and margin. A pool only includes items that we asked in both of its waves.
 
 A few conventions in our reporting:
 

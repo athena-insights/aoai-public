@@ -1,0 +1,18 @@
+#!/usr/bin/env rc
+# We write a pool's dictionary from its two members' dictionaries: the rows that both
+# have, in the last member's order. For a pool, we then report only the items that we
+# asked in both waves. A row that only one member has must belong to a question or item
+# that is absent from the other member. If both members have a row's key (the first
+# column) but the rows differ, we stop.
+first=$1; second=$2; target=$3
+u awk -F'	' '
+FILENAME == ARGV[1] { a[$0] = 1; ka[$1] = 1; la[++na] = $0; ia[na] = $1; next }
+{ b[$0] = 1; kb[$1] = 1; lb[++nb] = $0; ib[nb] = $1 }
+END {
+	for (i = 1; i <= na; i++) if (!(la[i] in b) && (ia[i] in kb)) bad[ia[i]] = 1
+	for (i = 1; i <= nb; i++) if (!(lb[i] in a) && (ib[i] in ka)) bad[ib[i]] = 1
+	for (k in bad) { print k " differs between " ARGV[1] " and " ARGV[2] > "/dev/stderr"; n++ }
+	if (n) exit 1
+	for (i = 1; i <= nb; i++) if (lb[i] in a) print lb[i]
+}' $first $second > $target.part || { rm -f $target.part; exit 1 }
+mv $target.part $target

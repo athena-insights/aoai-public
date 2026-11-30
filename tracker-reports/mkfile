@@ -2,7 +2,7 @@ MKSHELL=rc
 DICTS=dicts
 ROLLUPS=rollups
 
-WAVES=tracker-alfa/001 tracker-bravo/001 tracker-bravo/002 tracker-bravo/003 tracker-bravo/004 tracker-bravo/005 tracker-bravo/006 tracker-bravo/007 tracker-bravo/008 tracker-bravo/009 tracker-bravo/010
+WAVES=tracker-alfa/001 tracker-bravo/001 tracker-bravo/002 tracker-bravo/003 tracker-bravo/004 tracker-bravo/005 tracker-bravo/006 tracker-bravo/007 tracker-bravo/008 tracker-bravo/009 tracker-bravo/010 tracker-bravo/011
 REPORT=`{ls cmd/report/*.go}
 
 all:V: ${WAVES:%=out/%/report.pdf}

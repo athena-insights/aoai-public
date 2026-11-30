@@ -2,7 +2,7 @@ MKSHELL=rc
 DICTS=dicts
 ROLLUPS=rollups
 
-WAVES=001 002 003 004 005 006 007 008 009 010
+WAVES=001 002 003 004 005 006 007 008 009 010 011
 
 # Every two adjacent waves make a pool, named by its members, under pooled/.
 POOLS=`{echo $WAVES | u awk '{for(i=1;i<NF;i++) print $i"+"$(i+1)}'}
@@ -32,6 +32,8 @@ RAW_009=009/raws/OmnibusW2_Oct2026_ATHENA/OmnibusW2_Oct2026_ATHENA.csv
 CODEBOOK_009=009/raws/OmnibusW2_Oct2026_ATHENA/OmnibusW2_Oct2026_ATHENA_Codebook.xlsx
 RAW_010=010/raws/OmnibusW1_Nov2026_ATHENA/OmnibusW1_Nov2026_ATHENA.csv
 CODEBOOK_010=010/raws/OmnibusW1_Nov2026_ATHENA/OmnibusW1_Nov2026_ATHENA_Codebook.xlsx
+RAW_011=011/raws/OmnibusW2_Nov2026_ATHENA_updated/OmnibusW2_Nov2026_ATHENA.csv
+CODEBOOK_011=011/raws/OmnibusW2_Nov2026_ATHENA_updated/OmnibusW2_Nov2026__ATHENA_Codebook.xlsx
 
 001/codebook.tsv: $CODEBOOK_001 codebook.R
 	u Rscript codebook.R --xlsx $CODEBOOK_001 --tsv $target
@@ -62,6 +64,9 @@ CODEBOOK_010=010/raws/OmnibusW1_Nov2026_ATHENA/OmnibusW1_Nov2026_ATHENA_Codebook
 
 010/codebook.tsv: $CODEBOOK_010 codebook.R
 	u Rscript codebook.R --xlsx $CODEBOOK_010 --tsv $target
+
+011/codebook.tsv: $CODEBOOK_011 codebook.R
+	u Rscript codebook.R --xlsx $CODEBOOK_011 --tsv $target
 
 001/$ROLLUPS/responses.tsv: $RAW_001 001/codebook.tsv 001/responses.sql responses.rc
 	mkdir -p 001/$ROLLUPS
@@ -103,15 +108,21 @@ CODEBOOK_010=010/raws/OmnibusW1_Nov2026_ATHENA/OmnibusW1_Nov2026_ATHENA_Codebook
 	mkdir -p 010/$ROLLUPS
 	rc ./responses.rc 010 $RAW_010 $target
 
+011/$ROLLUPS/responses.tsv: $RAW_011 011/codebook.tsv 011/responses.sql responses.rc
+	mkdir -p 011/$ROLLUPS
+	rc ./responses.rc 011 $RAW_011 $target
+
 # The rollups. The pattern matches a numbered directory only, so that a pool's rollups/
 # does not match this rule.
 ^([0-9]+)/$ROLLUPS/(stats|nets|weights|wave)\.tsv:R: \1/$ROLLUPS/responses.tsv \1/$DICTS/items.tsv \1/$DICTS/options.tsv \1/$DICTS/netdefs.tsv \1/$DICTS/recodes.tsv rollups.R
 	u Rscript rollups.R $stem1
 
-pooled/([0-9]+)\+([0-9]+)/$DICTS/([a-z_]+\.tsv):R: \1/$DICTS/\3 \2/$DICTS/\3
+# A pool's dictionaries are the rows that both members' dictionaries have: the questions
+# and items that we asked in both waves. pooldict.rc fails if a question or item is in
+# both members but its rows differ.
+pooled/([0-9]+)\+([0-9]+)/$DICTS/([a-z_]+\.tsv):R: \1/$DICTS/\3 \2/$DICTS/\3 pooldict.rc
 	mkdir -p pooled/$stem1+$stem2/$DICTS
-	if(! cmp -s $stem1/$DICTS/$stem3 $stem2/$DICTS/$stem3) { echo pooled/$stem1+$stem2: $DICTS/$stem3 differs between the members >[1=2]; exit 1 }
-	cp $stem2/$DICTS/$stem3 $target
+	rc ./pooldict.rc $stem1/$DICTS/$stem3 $stem2/$DICTS/$stem3 $target
 
 pooled/([0-9]+)\+([0-9]+)/$ROLLUPS/(responses|stats|nets|weights|wave)\.tsv:R: \1/$ROLLUPS/responses.tsv \2/$ROLLUPS/responses.tsv ${POOLDICT:%=pooled/\1+\2/$DICTS/%} rollups.R
 	u Rscript rollups.R pooled/$stem1+$stem2 $stem1 $stem2
