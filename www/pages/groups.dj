@@ -4,12 +4,12 @@ AI looks different depending on who you ask. Across the groups we survey, age, r
 
 Some of these gaps have held steady since we began tracking. Others have moved, most of all between Democrats and Republicans. Here are some key takeaways from our surveys so far:
 
-- *Concern rises with age, and the oldest adults want the most from the government.* Among adults 65 and older, {{.GroupShare "age=65+" "concerned" "009+010"}} say they are concerned, compared to {{.GroupShare "age=18-34" "concerned" "009+010"}} of those 18 to 34, and {{.GroupShare "age=65+" "any-ai-harms" "009+010"}} call dealing with AI's harms a government priority, compared to {{.GroupShare "age=18-34" "any-ai-harms" "009+010"}}. Younger adults see more of AI around them and are less sure of what it will do.
-- *Women are more likely to be very concerned, and men to be excited.* Among women, {{.GroupShare "sex=Female" "very-concerned" "009+010"}} say they are very concerned, compared to {{.GroupShare "sex=Male" "very-concerned" "009+010"}} of men, and {{.GroupShare "sex=Male" "excited" "009+010"}} of men are excited, compared to {{.GroupShare "sex=Female" "excited" "009+010"}} of women. The sexes have converged on what AI is doing to family life.
-- *White adults are the most concerned about AI and Black adults the least, on nearly every measure.* Among white adults, {{.GroupShare "eth=White, non-Hispanic" "concerned" "009+010"}} say they are concerned, compared to {{.GroupShare "eth=Black, non-Hispanic" "concerned" "009+010"}} of Black adults, and {{.GroupShare "eth=White, non-Hispanic" "worse-jobs" "009+010"}} say AI is making job security worse, compared to {{.GroupShare "eth=Black, non-Hispanic" "worse-jobs" "009+010"}}. Black adults are the most likely to say the government is doing too much about AI.
-- *College graduates and higher earners see more of AI, expect more of it and want the government to do more.* Among graduates, {{.GroupShare "educ=BA+" "seeing-time" "009+010"}} see AI saving people time, compared to {{.GroupShare "educ=HS or less" "seeing-time" "009+010"}} of those with a high school education or less, and {{.GroupShare "educ=BA+" "already-unintended" "009+010"}} say AI is already behaving in ways its developers did not intend, compared to {{.GroupShare "educ=HS or less" "already-unintended" "009+010"}}.
-- *Democrats and Republicans have moved apart on loss of control.* The gap on whether it is already happening has widened from {{.Gap "party=Democrat" "party=Republican" "already-unintended" "001+002"}} to {{.Gap "party=Democrat" "party=Republican" "already-unintended" "009+010"}} since {{.Month "001+002"}}. On every area of AI, Democrats are more likely to say the government is doing too little.
-- *The parties moved apart on concern after Jacob Coxon's resignation, and the gap has since closed.* Democrats led Republicans by {{.Gap "party=Democrat" "party=Republican" "concerned" "004+005"}} in {{.Month "004+005"}}, {{.Gap "party=Democrat" "party=Republican" "concerned" "006+007"}} in {{.Month "006+007"}} and {{.Gap "party=Democrat" "party=Republican" "concerned" "009+010"}} in {{.Month "009+010"}}.
+- *The oldest adults are the most concerned, and want the most from the government.* Among adults 65 and older, {{.GroupShare "age=65+" "concerned" "010+011"}} say they are concerned, compared to {{.GroupShare "age=18-34" "concerned" "010+011"}} of those 18 to 34, and {{.GroupShare "age=65+" "any-ai-harms" "010+011"}} call dealing with AI's harms a government priority, compared to {{.GroupShare "age=18-34" "any-ai-harms" "010+011"}}. Younger adults see more of AI around them and are less sure of what it will do.
+- *Women are more likely to be very concerned, and men to be excited.* Among women, {{.GroupShare "sex=Female" "very-concerned" "010+011"}} say they are very concerned, compared to {{.GroupShare "sex=Male" "very-concerned" "010+011"}} of men, and {{.GroupShare "sex=Male" "excited" "010+011"}} of men are excited, compared to {{.GroupShare "sex=Female" "excited" "010+011"}} of women. Women are also more likely to say AI is making family life worse.
+- *White adults are the most concerned about AI and Black adults the least, on nearly every measure.* Among white adults, {{.GroupShare "eth=White, non-Hispanic" "concerned" "010+011"}} say they are concerned, compared to {{.GroupShare "eth=Black, non-Hispanic" "concerned" "010+011"}} of Black adults, and {{.GroupShare "eth=White, non-Hispanic" "worse-jobs" "010+011"}} say AI is making job security worse, compared to {{.GroupShare "eth=Black, non-Hispanic" "worse-jobs" "010+011"}}. Black adults are the most likely to say the government is doing too much about AI.
+- *College graduates and higher earners see more of AI, expect more of it and want the government to do more.* Among graduates, {{.GroupShare "educ=BA+" "seeing-time" "010+011"}} see AI saving people time, compared to {{.GroupShare "educ=HS or less" "seeing-time" "010+011"}} of those with a high school education or less, and {{.GroupShare "educ=BA+" "already-unintended" "010+011"}} say AI is already behaving in ways its developers did not intend, compared to {{.GroupShare "educ=HS or less" "already-unintended" "010+011"}}.
+- *Democrats and Republicans have moved apart on loss of control.* The gap on whether it is already happening has widened from {{.Gap "party=Democrat" "party=Republican" "already-unintended" "001+002"}} to {{.Gap "party=Democrat" "party=Republican" "already-unintended" "010+011"}} since {{.Month "001+002"}}. On every area of AI, Democrats are more likely to say the government is doing too little.
+- *The parties moved apart on concern after Jacob Coxon's resignation, and the gap has only partly closed.* Democrats led Republicans by {{.Gap "party=Democrat" "party=Republican" "concerned" "004+005"}} in {{.Month "004+005"}}, {{.Gap "party=Democrat" "party=Republican" "concerned" "006+007"}} in {{.Month "006+007"}} and {{.Gap "party=Democrat" "party=Republican" "concerned" "010+011"}} in {{.Month "010+011"}}.
 
 {{photo "walkers.jpg" "A woman jogging with a pet stroller passes an older man walking two small white dogs, on a sunlit street lined with flowering shrubs" "@fujiphilm / Unsplash"}}
 :::
@@ -17,40 +17,39 @@ Some of these gaps have held steady since we began tracking. Others have moved, 
 {#age}
 ## Age
 
-Most Americans of every age are concerned about AI, and *concern rises with age*{.finding}.
-Among adults 18 to 34, {{.GroupShare "age=18-34" "concerned" "009+010"}} say they are concerned.
-The share rises to {{.GroupShare "age=35-49" "concerned" "009+010"}} of those 35 to 49, {{.GroupShare "age=50-64" "concerned" "009+010"}} of those 50 to 64 and {{.GroupShare "age=65+" "concerned" "009+010"}} of those 65 and older.
-Excitement falls with age, from {{.GroupShare "age=18-34" "excited" "009+010"}} of adults 18 to 34 to {{.GroupShare "age=65+" "excited" "009+010"}} of those 65 and older.
+Most Americans of every age are concerned about AI, and *the oldest adults are the most concerned*{.finding}.
+Among adults 65 and older, {{.GroupShare "age=65+" "concerned" "010+011"}} say they are concerned, compared to {{.GroupShare "age=50-64" "concerned" "010+011"}} of those 50 to 64, {{.GroupShare "age=35-49" "concerned" "010+011"}} of those 35 to 49 and {{.GroupShare "age=18-34" "concerned" "010+011"}} of those 18 to 34.
+Adults 65 and older are the least excited, {{.GroupShare "age=65+" "excited" "010+011"}}.
 
 {{chart "excited-or-concerned-by-age"}}
 
 *Older adults are also the most likely to say AI is coming whether they want it or not, and the least likely to say they can shape it*{.finding}.
-Among adults 65 and older, {{.GroupShare "age=65+" "inevitable" "009+010"}} say AI is coming regardless and {{.GroupShare "age=65+" "can-shape" "009+010"}} say people like them can shape how much AI is part of their lives, compared to {{.GroupShare "age=18-34" "inevitable" "009+010"}} and {{.GroupShare "age=18-34" "can-shape" "009+010"}} of adults 18 to 34.
+Among adults 65 and older, {{.GroupShare "age=65+" "inevitable" "010+011"}} say AI is coming regardless and {{.GroupShare "age=65+" "can-shape" "010+011"}} say people like them can shape how much AI is part of their lives, compared to {{.GroupShare "age=18-34" "inevitable" "010+011"}} and {{.GroupShare "age=18-34" "can-shape" "010+011"}} of adults 18 to 34.
 
 {{chart "ours-to-shape-or-inevitable-by-age"}}
 
 *Younger adults see more of AI's effects in their communities*{.finding}.
-Among adults 18 to 34, {{.GroupShare "age=18-34" "seeing-time" "009+010"}} say they are seeing AI save people time on everyday tasks, or are starting to, compared to {{.GroupShare "age=65+" "seeing-time" "009+010"}} of those 65 and older.
-On people being pressured to do more, faster, the gap is wider: {{.GroupShare "age=18-34" "seeing-pressure" "009+010"}} to {{.GroupShare "age=65+" "seeing-pressure" "009+010"}}.
+Among adults 18 to 34, {{.GroupShare "age=18-34" "seeing-time" "010+011"}} say they are seeing AI save people time on everyday tasks, or are starting to, compared to {{.GroupShare "age=65+" "seeing-time" "010+011"}} of those 65 and older.
+On people being pressured to do more, faster, the gap is wider: {{.GroupShare "age=18-34" "seeing-pressure" "010+011"}} to {{.GroupShare "age=65+" "seeing-pressure" "010+011"}}.
 
 {{chart "saving-time-by-age"}}
 
 *Younger adults are the least likely to expect the four transformative AI scenarios we track*{.finding}.
 On every one, adults 18 to 34 are less likely than those 65 and older to say it is likely or already happening, and more often say they are not sure.
-The gap is widest on AI making major scientific and medical breakthroughs: {{.GroupShare "age=18-34" "likely-breakthroughs" "009+010"}} to {{.GroupShare "age=65+" "likely-breakthroughs" "009+010"}}.
+The gap is widest on AI making major scientific and medical breakthroughs: {{.GroupShare "age=18-34" "likely-breakthroughs" "010+011"}} to {{.GroupShare "age=65+" "likely-breakthroughs" "010+011"}}.
 
 {{chart "unlikely-or-likely-by-age"}}
 
 *Older adults are the most likely to say dealing with AI's harms should be a government priority*{.finding}.
-Among adults 65 and older, {{.GroupShare "age=65+" "any-ai-harms" "009+010"}} call it a top or important priority, compared to {{.GroupShare "age=18-34" "any-ai-harms" "009+010"}} of those 18 to 34.
-Older adults put most issues higher, though: on immigration the gap is {{.Gap "age=65+" "age=18-34" "any-immigration" "009+010"}}.
+Among adults 65 and older, {{.GroupShare "age=65+" "any-ai-harms" "010+011"}} call it a top or important priority, compared to {{.GroupShare "age=18-34" "any-ai-harms" "010+011"}} of those 18 to 34.
+Older adults put most issues higher, though: on immigration the gap is {{.Gap "age=65+" "age=18-34" "any-immigration" "010+011"}}.
 
 {{chart "ai-harms-by-age"}}
 
-*Adults 18 to 34 became more likely to call AI harms a top priority after Jacob Coxon's resignation, but the rise has not lasted*{.finding}.
-Their share rose from {{.GroupShare "age=18-34" "top-ai-harms" "005"}} in {{.When "005"}} to {{.GroupShare "age=18-34" "top-ai-harms" "006"}} in {{.When "006"}} ({{.GroupChange "age=18-34" "top-ai-harms" "005" "006"}}), but fell to {{.GroupShare "age=18-34" "top-ai-harms" "010"}} in {{.When "010"}}.
+*Adults 18 to 34 became more likely to call AI harms a top priority after Jacob Coxon's resignation, and their share has fallen and risen since*{.finding}.
+Their share rose from {{.GroupShare "age=18-34" "top-ai-harms" "005"}} in {{.When "005"}} to {{.GroupShare "age=18-34" "top-ai-harms" "006"}} in {{.When "006"}} ({{.GroupChange "age=18-34" "top-ai-harms" "005" "006"}}), and is {{.GroupShare "age=18-34" "top-ai-harms" "011"}} in {{.When "011"}}.
 
-*Older adults are the most likely to call AI harms a top priority*{.finding}: {{.GroupShare "age=65+" "top-ai-harms" "009+010"}} of those 65 and older and {{.GroupShare "age=50-64" "top-ai-harms" "009+010"}} of those 50 to 64 in {{.Month "009+010"}}, compared to {{.GroupShare "age=18-34" "top-ai-harms" "009+010"}} of those 18 to 34.
+*Older adults are the most likely to call AI harms a top priority*{.finding}: {{.GroupShare "age=65+" "top-ai-harms" "010+011"}} of those 65 and older and {{.GroupShare "age=50-64" "top-ai-harms" "010+011"}} of those 50 to 64 across {{.Month "010+011"}}'s two surveys, compared to {{.GroupShare "age=18-34" "top-ai-harms" "010+011"}} of those 18 to 34.
 
 {{chart "ai-harms-top-priority-by-age-over-time"}}
 
@@ -60,20 +59,20 @@ Their share rose from {{.GroupShare "age=18-34" "top-ai-harms" "005"}} in {{.Whe
 ## Sex
 
 *Women are more likely to be very concerned about AI, and men to be excited*{.finding}.
-Among women, {{.GroupShare "sex=Female" "very-concerned" "009+010"}} say they are very concerned, compared to {{.GroupShare "sex=Male" "very-concerned" "009+010"}} of men.
-Among men, {{.GroupShare "sex=Male" "excited" "009+010"}} say they are excited, compared to {{.GroupShare "sex=Female" "excited" "009+010"}} of women.
+Among women, {{.GroupShare "sex=Female" "very-concerned" "010+011"}} say they are very concerned, compared to {{.GroupShare "sex=Male" "very-concerned" "010+011"}} of men.
+Among men, {{.GroupShare "sex=Male" "excited" "010+011"}} say they are excited, compared to {{.GroupShare "sex=Female" "excited" "010+011"}} of women.
 
 {{chart "excited-or-concerned-by-sex"}}
 
-*Women and men have converged on AI's effects on family life*{.finding}.
+*Women are more likely than men to say AI is making family life worse*{.finding}.
 In {{.Month "001+002"}}, women were more likely than men to say AI is making things worse on all four measures, from {{.Gap "sex=Female" "sex=Male" "worse-jobs" "001+002"}} on job security to {{.Gap "sex=Female" "sex=Male" "worse-children" "001+002"}} on children's well-being.
-In {{.Month "009+010"}} the sexes are level on job security, {{.GroupShare "sex=Female" "worse-jobs" "009+010"}} to {{.GroupShare "sex=Male" "worse-jobs" "009+010"}}, and on household finances, {{.GroupShare "sex=Female" "worse-finances" "009+010"}} to {{.GroupShare "sex=Male" "worse-finances" "009+010"}}.
-Women still lead on children's well-being, {{.GroupShare "sex=Female" "worse-children" "009+010"}} to {{.GroupShare "sex=Male" "worse-children" "009+010"}}.
+In {{.Month "010+011"}} women still lead on job security, {{.GroupShare "sex=Female" "worse-jobs" "010+011"}} to {{.GroupShare "sex=Male" "worse-jobs" "010+011"}}, and on household finances, {{.GroupShare "sex=Female" "worse-finances" "010+011"}} to {{.GroupShare "sex=Male" "worse-finances" "010+011"}}.
+The gap is widest on children's well-being, {{.GroupShare "sex=Female" "worse-children" "010+011"}} to {{.GroupShare "sex=Male" "worse-children" "010+011"}}.
 
 {{chart "better-or-worse-by-sex"}}
 
 Elsewhere the sexes differ little.
-Men are more likely to expect AI to make major scientific and medical breakthroughs, {{.GroupShare "sex=Male" "likely-breakthroughs" "009+010"}} to {{.GroupShare "sex=Female" "likely-breakthroughs" "009+010"}}, and women a little more likely to call dealing with AI's harms a government priority, {{.GroupShare "sex=Female" "any-ai-harms" "009+010"}} to {{.GroupShare "sex=Male" "any-ai-harms" "009+010"}}.
+Men are more likely to expect AI to make major scientific and medical breakthroughs, {{.GroupShare "sex=Male" "likely-breakthroughs" "010+011"}} to {{.GroupShare "sex=Female" "likely-breakthroughs" "010+011"}}, and women more likely to call dealing with AI's harms a government priority, {{.GroupShare "sex=Female" "any-ai-harms" "010+011"}} to {{.GroupShare "sex=Male" "any-ai-harms" "010+011"}}.
 
 {{photo "tunnel.jpg" "A crowd in an aquarium tunnel looks up at sharks and rays passing overhead" "@fujiphilm / Unsplash"}}
 
@@ -81,34 +80,34 @@ Men are more likely to expect AI to make major scientific and medical breakthrou
 ## Race & Ethnicity
 
 *White adults are the most concerned about AI, and Black adults the least*{.finding}.
-Among white adults, {{.GroupShare "eth=White, non-Hispanic" "concerned" "009+010"}} say they are concerned, compared to {{.GroupShare "eth=Black, non-Hispanic" "concerned" "009+010"}} of Black adults and {{.GroupShare "eth=Hispanic" "concerned" "009+010"}} of Hispanic adults.
-Black and Hispanic adults are the most likely to be excited, {{.GroupShare "eth=Hispanic" "excited" "009+010"}} each, compared to {{.GroupShare "eth=White, non-Hispanic" "excited" "009+010"}} of white adults.
-White adults are also the most likely to say AI is coming whether they want it or not, {{.GroupShare "eth=White, non-Hispanic" "inevitable" "009+010"}}, compared to {{.GroupShare "eth=Black, non-Hispanic" "inevitable" "009+010"}} of Black adults and {{.GroupShare "eth=Hispanic" "inevitable" "009+010"}} of Hispanic adults.
+Among white adults, {{.GroupShare "eth=White, non-Hispanic" "concerned" "010+011"}} say they are concerned, compared to {{.GroupShare "eth=Black, non-Hispanic" "concerned" "010+011"}} of Black adults and {{.GroupShare "eth=Hispanic" "concerned" "010+011"}} of Hispanic adults.
+Black and Hispanic adults are modestly more likely to be excited, currently {{.GroupShare "eth=Black, non-Hispanic" "excited" "010+011"}} and {{.GroupShare "eth=Hispanic" "excited" "010+011"}}, compared to {{.GroupShare "eth=White, non-Hispanic" "excited" "010+011"}} of white adults.
+White adults are also the most likely to say AI is coming whether they want it or not, {{.GroupShare "eth=White, non-Hispanic" "inevitable" "010+011"}}, compared to {{.GroupShare "eth=Black, non-Hispanic" "inevitable" "010+011"}} of Black adults and {{.GroupShare "eth=Hispanic" "inevitable" "010+011"}} of Hispanic adults.
 
 {{chart "excited-or-concerned-by-race"}}
 
 *White adults are the most likely to say AI is making family life worse, and Black adults the most likely to say it is making it better*{.finding}.
-On job security, {{.GroupShare "eth=White, non-Hispanic" "worse-jobs" "009+010"}} of white adults say AI is making it worse, compared to {{.GroupShare "eth=Black, non-Hispanic" "worse-jobs" "009+010"}} of Black adults and {{.GroupShare "eth=Hispanic" "worse-jobs" "009+010"}} of Hispanic adults.
-Among Black adults, {{.GroupShare "eth=Black, non-Hispanic" "better-jobs" "009+010"}} say it is making job security better, compared to {{.GroupShare "eth=White, non-Hispanic" "better-jobs" "009+010"}} of white adults.
+On job security, {{.GroupShare "eth=White, non-Hispanic" "worse-jobs" "010+011"}} of white adults say AI is making it worse, compared to {{.GroupShare "eth=Black, non-Hispanic" "worse-jobs" "010+011"}} of Black adults and {{.GroupShare "eth=Hispanic" "worse-jobs" "010+011"}} of Hispanic adults.
+Among Black adults, {{.GroupShare "eth=Black, non-Hispanic" "better-jobs" "010+011"}} say it is making job security better, compared to {{.GroupShare "eth=White, non-Hispanic" "better-jobs" "010+011"}} of white adults.
 The gaps are narrowest on household finances, where Hispanic adults are as likely as white adults to say worse.
 
 {{chart "better-or-worse-by-race"}}
 
 *White adults are the most likely to expect AI to behave in ways its developers did not intend, and to say it already is*{.finding}.
-Among white adults, {{.GroupShare "eth=White, non-Hispanic" "likely-unintended" "009+010"}} say it is likely or already happening, compared to {{.GroupShare "eth=Black, non-Hispanic" "likely-unintended" "009+010"}} of Black adults and {{.GroupShare "eth=Hispanic" "likely-unintended" "009+010"}} of Hispanic adults.
-The share of white adults who say it is already happening has risen from {{.GroupShare "eth=White, non-Hispanic" "already-unintended" "001"}} in {{.When "001"}} to {{.GroupShare "eth=White, non-Hispanic" "already-unintended" "010"}} in {{.When "010"}} ({{.GroupChange "eth=White, non-Hispanic" "already-unintended" "001" "010"}}).
+Among white adults, {{.GroupShare "eth=White, non-Hispanic" "likely-unintended" "010+011"}} say it is likely or already happening, compared to {{.GroupShare "eth=Black, non-Hispanic" "likely-unintended" "010+011"}} of Black adults and {{.GroupShare "eth=Hispanic" "likely-unintended" "010+011"}} of Hispanic adults.
+The share of white adults who say it is already happening has risen from {{.GroupShare "eth=White, non-Hispanic" "already-unintended" "001"}} in {{.When "001"}} to {{.GroupShare "eth=White, non-Hispanic" "already-unintended" "011"}} in {{.When "011"}} ({{.GroupChange "eth=White, non-Hispanic" "already-unintended" "001" "011"}}).
 
 {{chart "loss-of-control-by-race"}}
 
 *White adults are the most likely to say dealing with AI's harms should be a government priority*{.finding}.
-Among white adults, {{.GroupShare "eth=White, non-Hispanic" "any-ai-harms" "009+010"}} call it a top or important priority, compared to {{.GroupShare "eth=Black, non-Hispanic" "any-ai-harms" "009+010"}} of Black adults and {{.GroupShare "eth=Hispanic" "any-ai-harms" "009+010"}} of Hispanic adults.
-Black and Hispanic adults put jobs higher: {{.GroupShare "eth=Black, non-Hispanic" "top-jobs" "009+010"}} and {{.GroupShare "eth=Hispanic" "top-jobs" "009+010"}} call improving the job situation a top priority, compared to {{.GroupShare "eth=White, non-Hispanic" "top-jobs" "009+010"}} of white adults.
+Among white adults, {{.GroupShare "eth=White, non-Hispanic" "any-ai-harms" "010+011"}} call it a top or important priority, compared to {{.GroupShare "eth=Black, non-Hispanic" "any-ai-harms" "010+011"}} of Black adults and {{.GroupShare "eth=Hispanic" "any-ai-harms" "010+011"}} of Hispanic adults.
+Black and Hispanic adults put jobs higher: {{.GroupShare "eth=Black, non-Hispanic" "top-jobs" "010+011"}} and {{.GroupShare "eth=Hispanic" "top-jobs" "010+011"}} call improving the job situation a top priority, compared to {{.GroupShare "eth=White, non-Hispanic" "top-jobs" "010+011"}} of white adults.
 
 {{chart "ai-harms-by-race"}}
 
 *White adults are the most likely to say the government is doing too little about AI, and Black adults the most likely to say it is doing too much*{.finding}.
-On AI's effects on workers and jobs, {{.GroupShare "eth=White, non-Hispanic" "little-workers" "009+010"}} of white adults say the government is doing too little, compared to {{.GroupShare "eth=Black, non-Hispanic" "little-workers" "009+010"}} of Black adults and {{.GroupShare "eth=Hispanic" "little-workers" "009+010"}} of Hispanic adults.
-Among Black adults, {{.GroupShare "eth=Black, non-Hispanic" "much-workers" "009+010"}} say it is doing too much, compared to {{.GroupShare "eth=White, non-Hispanic" "much-workers" "009+010"}} of white adults.
+On AI's effects on workers and jobs, {{.GroupShare "eth=White, non-Hispanic" "little-workers" "010+011"}} of white adults say the government is doing too little, compared to {{.GroupShare "eth=Black, non-Hispanic" "little-workers" "010+011"}} of Black adults and {{.GroupShare "eth=Hispanic" "little-workers" "010+011"}} of Hispanic adults.
+Among Black adults, {{.GroupShare "eth=Black, non-Hispanic" "much-workers" "010+011"}} say it is doing too much, compared to {{.GroupShare "eth=White, non-Hispanic" "much-workers" "010+011"}} of white adults.
 The split is much the same on AI's effects on children and young people and on its environmental footprint.
 
 {{chart "too-much-or-too-little-by-race"}}
@@ -119,33 +118,33 @@ The split is much the same on AI's effects on children and young people and on i
 ## Education & Income
 
 Education and income run together on AI, and most of what divides one divides the other.
-*Concern is highest in the middle of both*{.finding}: {{.GroupShare "educ=Some college" "concerned" "009+010"}} of those with some college say they are concerned, compared to {{.GroupShare "educ=HS or less" "concerned" "009+010"}} of those with a high school education or less and {{.GroupShare "educ=BA+" "concerned" "009+010"}} of college graduates.
-By income the shape is the same: {{.GroupShare "income=50k to <100k" "concerned" "009+010"}} of those earning $50,000 to under $100,000, compared to {{.GroupShare "income=<50k" "concerned" "009+010"}} of those earning less and {{.GroupShare "income=100k+" "concerned" "009+010"}} of those earning more.
-Graduates and higher earners are the most likely to be excited, {{.GroupShare "educ=BA+" "excited" "009+010"}} and {{.GroupShare "income=100k+" "excited" "009+010"}}, and the most likely to say AI is coming whether they want it or not, {{.GroupShare "educ=BA+" "inevitable" "009+010"}} of graduates to {{.GroupShare "educ=HS or less" "inevitable" "009+010"}} of those with a high school education or less.
+*Concern is highest in the middle of both*{.finding}: {{.GroupShare "educ=Some college" "concerned" "010+011"}} of those with some college say they are concerned, compared to {{.GroupShare "educ=HS or less" "concerned" "010+011"}} of those with a high school education or less and {{.GroupShare "educ=BA+" "concerned" "010+011"}} of college graduates.
+By income the shape is the same: {{.GroupShare "income=50k to <100k" "concerned" "010+011"}} of those earning $50,000 to under $100,000, compared to {{.GroupShare "income=<50k" "concerned" "010+011"}} of those earning less and {{.GroupShare "income=100k+" "concerned" "010+011"}} of those earning more.
+Graduates and higher earners are the most likely to be excited, {{.GroupShare "educ=BA+" "excited" "010+011"}} and {{.GroupShare "income=100k+" "excited" "010+011"}}, and the most likely to say AI is coming whether they want it or not, {{.GroupShare "educ=BA+" "inevitable" "010+011"}} of graduates to {{.GroupShare "educ=HS or less" "inevitable" "010+011"}} of those with a high school education or less.
 
 {{chart "excited-or-concerned-by-education-and-income"}}
 
 *College graduates and higher earners see more of AI's effects in their communities, good and bad*{.finding}.
-Among graduates, {{.GroupShare "educ=BA+" "seeing-time" "009+010"}} say they are seeing AI save people time on everyday tasks, or are starting to, compared to {{.GroupShare "educ=HS or less" "seeing-time" "009+010"}} of those with a high school education or less, and the gap by income is {{.Gap "income=100k+" "income=<50k" "seeing-time" "009+010"}}.
-More graduates also see people struggling to tell what's real from fake, {{.GroupShare "educ=BA+" "seeing-fake" "009+010"}} to {{.GroupShare "educ=HS or less" "seeing-fake" "009+010"}}.
+Among graduates, {{.GroupShare "educ=BA+" "seeing-time" "010+011"}} say they are seeing AI save people time on everyday tasks, or are starting to, compared to {{.GroupShare "educ=HS or less" "seeing-time" "010+011"}} of those with a high school education or less, and the gap by income is {{.Gap "income=100k+" "income=<50k" "seeing-time" "010+011"}}.
+More graduates also see people struggling to tell what's real from fake, {{.GroupShare "educ=BA+" "seeing-fake" "010+011"}} to {{.GroupShare "educ=HS or less" "seeing-fake" "010+011"}}.
 
 {{chart "saving-time-by-education-and-income"}}
 
 *On job security, college graduates and higher earners are the most likely to say AI is making things worse*{.finding}.
-Among graduates, {{.GroupShare "educ=BA+" "worse-jobs" "009+010"}} say so, compared to {{.GroupShare "educ=HS or less" "worse-jobs" "009+010"}} of those with a high school education or less, and the gap by income is {{.Gap "income=100k+" "income=<50k" "worse-jobs" "009+010"}}.
-On household finances, the groups are level.
+Among graduates, {{.GroupShare "educ=BA+" "worse-jobs" "010+011"}} say so, compared to {{.GroupShare "educ=HS or less" "worse-jobs" "010+011"}} of those with a high school education or less, and the gap by income is {{.Gap "income=100k+" "income=<50k" "worse-jobs" "010+011"}}.
+On household finances, the groups differ little by education.
 
 {{chart "job-security-by-education-and-income"}}
 
 *Graduates and higher earners are the most likely to say AI is already behaving in ways its developers did not intend*{.finding}.
-Among graduates, {{.GroupShare "educ=BA+" "already-unintended" "009+010"}} say it is already happening, compared to {{.GroupShare "educ=HS or less" "already-unintended" "009+010"}} of those with a high school education or less, and the gap by income is {{.Gap "income=100k+" "income=<50k" "already-unintended" "009+010"}}.
+Among graduates, {{.GroupShare "educ=BA+" "already-unintended" "010+011"}} say it is already happening, compared to {{.GroupShare "educ=HS or less" "already-unintended" "010+011"}} of those with a high school education or less, and the gap by income is {{.Gap "income=100k+" "income=<50k" "already-unintended" "010+011"}}.
 
 {{chart "loss-of-control-by-education-and-income"}}
 
 *Graduates and higher earners are the most likely to say the government is doing too little about AI*{.finding}, on every area we ask about.
-On AI's effects on workers and jobs, {{.GroupShare "educ=BA+" "little-workers" "009+010"}} of graduates say so, compared to {{.GroupShare "educ=HS or less" "little-workers" "009+010"}} of those with a high school education or less, and the gap by income is {{.Gap "income=100k+" "income=<50k" "little-workers" "009+010"}}.
-Those with a high school education or less and those earning under $50,000 are the most likely to say the government is doing too much, {{.GroupShare "educ=HS or less" "much-workers" "009+010"}} and {{.GroupShare "income=<50k" "much-workers" "009+010"}}.
-They are also less likely to call dealing with AI's harms a government priority, {{.GroupShare "educ=HS or less" "any-ai-harms" "009+010"}} to {{.GroupShare "educ=BA+" "any-ai-harms" "009+010"}} by education.
+On AI's effects on workers and jobs, {{.GroupShare "educ=BA+" "little-workers" "010+011"}} of graduates say so, compared to {{.GroupShare "educ=HS or less" "little-workers" "010+011"}} of those with a high school education or less, and the gap by income is {{.Gap "income=100k+" "income=<50k" "little-workers" "010+011"}}.
+Those with a high school education or less and those earning under $50,000 are the most likely to say the government is doing too much, {{.GroupShare "educ=HS or less" "much-workers" "010+011"}} and {{.GroupShare "income=<50k" "much-workers" "010+011"}}.
+They are also less likely to call dealing with AI's harms a government priority, {{.GroupShare "educ=HS or less" "any-ai-harms" "010+011"}} to {{.GroupShare "educ=BA+" "any-ai-harms" "010+011"}} by education.
 
 {{chart "workers-and-jobs-by-education-and-income"}}
 
@@ -154,42 +153,42 @@ They are also less likely to call dealing with AI's harms a government priority,
 {#party}
 ## Party
 
-Democrats are more concerned about AI than Republicans, {{.GroupShare "party=Democrat" "concerned" "009+010"}} to {{.GroupShare "party=Republican" "concerned" "009+010"}}.
+Democrats are more concerned about AI than Republicans, {{.GroupShare "party=Democrat" "concerned" "010+011"}} to {{.GroupShare "party=Republican" "concerned" "010+011"}}.
 *The gap between the parties widened after Jacob Coxon's resignation*{.finding}, peaking at {{.Gap "party=Democrat" "party=Republican" "concerned" "006"}} in {{.When "006"}}.
-It has narrowed to {{.Gap "party=Democrat" "party=Republican" "concerned" "010"}} in {{.When "010"}}.
+It has narrowed to {{.Gap "party=Democrat" "party=Republican" "concerned" "011"}} in {{.When "011"}}.
 Most of the movement has been among Democrats; Republicans have been relatively consistent.
 
 {{chart "concerned-by-party-over-time"}}
 
-Republicans are more excited, {{.GroupShare "party=Republican" "excited" "009+010"}} to {{.GroupShare "party=Democrat" "excited" "009+010"}}, and Democrats' excitement has fallen since {{.Month "001+002"}}, from {{.GroupShare "party=Democrat" "excited" "001+002"}} to {{.GroupShare "party=Democrat" "excited" "009+010"}}.
+Republicans are more excited, {{.GroupShare "party=Republican" "excited" "010+011"}} to {{.GroupShare "party=Democrat" "excited" "010+011"}}, and Democrats' excitement has fallen since {{.Month "001+002"}}, from {{.GroupShare "party=Democrat" "excited" "001+002"}} to {{.GroupShare "party=Democrat" "excited" "010+011"}}.
 
 On much else the parties are alike.
-Democrats and Republicans are as likely to say AI is coming whether they want it or not, {{.GroupShare "party=Democrat" "inevitable" "009+010"}} and {{.GroupShare "party=Republican" "inevitable" "009+010"}}, and as likely to expect AI to become smarter than humans at most tasks, {{.GroupShare "party=Democrat" "likely-smarter" "009+010"}} and {{.GroupShare "party=Republican" "likely-smarter" "009+010"}}.
+Democrats and Republicans are about as likely to say AI is coming whether they want it or not, {{.GroupShare "party=Democrat" "inevitable" "010+011"}} and {{.GroupShare "party=Republican" "inevitable" "010+011"}}, and as likely to expect AI to become smarter than humans at most tasks, {{.GroupShare "party=Democrat" "likely-smarter" "010+011"}} and {{.GroupShare "party=Republican" "likely-smarter" "010+011"}}.
 
 *Democrats are more likely than Republicans to say AI is making family life worse*{.finding}, on all four measures we track.
-On job security, {{.GroupShare "party=Democrat" "worse-jobs" "009+010"}} of Democrats say AI is making it worse, compared to {{.GroupShare "party=Republican" "worse-jobs" "009+010"}} of Republicans.
-Republicans are more likely to say AI is making families' outlook on the future better, {{.GroupShare "party=Republican" "better-outlook" "009+010"}} to {{.GroupShare "party=Democrat" "better-outlook" "009+010"}}.
+On job security, {{.GroupShare "party=Democrat" "worse-jobs" "010+011"}} of Democrats say AI is making it worse, compared to {{.GroupShare "party=Republican" "worse-jobs" "010+011"}} of Republicans.
+Republicans are more likely to say AI is making families' outlook on the future better, {{.GroupShare "party=Republican" "better-outlook" "010+011"}} to {{.GroupShare "party=Democrat" "better-outlook" "010+011"}}.
 
 {{chart "better-or-worse-by-party"}}
 
 *The parties agree that loss of control is likely, and differ on whether it is already happening*{.finding}.
-Among Democrats, {{.GroupShare "party=Democrat" "likely-unintended" "009+010"}} say AI behaving in ways its developers did not intend is likely or already happening, compared to {{.GroupShare "party=Republican" "likely-unintended" "009+010"}} of Republicans.
-But {{.GroupShare "party=Democrat" "already-unintended" "009+010"}} of Democrats say it is already happening, compared to {{.GroupShare "party=Republican" "already-unintended" "009+010"}} of Republicans.
-Republicans more often say it is likely but not here yet, {{.GroupShare "party=Republican" "likely-to-happen-unintended" "009+010"}} to {{.GroupShare "party=Democrat" "likely-to-happen-unintended" "009+010"}}.
+Among Democrats, {{.GroupShare "party=Democrat" "likely-unintended" "010+011"}} say AI behaving in ways its developers did not intend is likely or already happening, compared to {{.GroupShare "party=Republican" "likely-unintended" "010+011"}} of Republicans.
+But {{.GroupShare "party=Democrat" "already-unintended" "010+011"}} of Democrats say it is already happening, compared to {{.GroupShare "party=Republican" "already-unintended" "010+011"}} of Republicans.
+Republicans more often say it is likely but not here yet, {{.GroupShare "party=Republican" "likely-to-happen-unintended" "010+011"}} to {{.GroupShare "party=Democrat" "likely-to-happen-unintended" "010+011"}}.
 
 {{chart "loss-of-control-by-party"}}
 
-*Belief that loss of control is already happening has grown in both parties*{.finding} since {{.Month "001"}}: among Democrats from {{.GroupShare "party=Democrat" "already-unintended" "001"}} to {{.GroupShare "party=Democrat" "already-unintended" "010"}} ({{.GroupChange "party=Democrat" "already-unintended" "001" "010"}}) and among Republicans from {{.GroupShare "party=Republican" "already-unintended" "001"}} to {{.GroupShare "party=Republican" "already-unintended" "010"}} ({{.GroupChange "party=Republican" "already-unintended" "001" "010"}}).
+*Belief that loss of control is already happening has grown in both parties*{.finding} since {{.Month "001"}}: among Democrats from {{.GroupShare "party=Democrat" "already-unintended" "001"}} to {{.GroupShare "party=Democrat" "already-unintended" "011"}} ({{.GroupChange "party=Democrat" "already-unintended" "001" "011"}}) and among Republicans from {{.GroupShare "party=Republican" "already-unintended" "001"}} to {{.GroupShare "party=Republican" "already-unintended" "011"}} ({{.GroupChange "party=Republican" "already-unintended" "001" "011"}}).
 Among Democrats it has been at or near half since {{.When "007"}}.
 
 {{chart "already-loss-of-control-by-party-over-time"}}
 
-*Democrats are more likely than Republicans to say dealing with AI's harms should be a government priority*{.finding}, {{.GroupShare "party=Democrat" "any-ai-harms" "009+010"}} to {{.GroupShare "party=Republican" "any-ai-harms" "009+010"}}, and {{.GroupShare "party=Democrat" "top-ai-harms" "009+010"}} to {{.GroupShare "party=Republican" "top-ai-harms" "009+010"}} on a top priority alone.
-Still, the gap is small beside the parties' gaps on immigration and climate change, where Republicans lead by {{.Gap "party=Republican" "party=Democrat" "any-immigration" "009+010"}} and Democrats by {{.Gap "party=Democrat" "party=Republican" "any-climate" "009+010"}}.
+*Democrats are more likely than Republicans to say dealing with AI's harms should be a government priority*{.finding}, {{.GroupShare "party=Democrat" "any-ai-harms" "010+011"}} to {{.GroupShare "party=Republican" "any-ai-harms" "010+011"}}, and {{.GroupShare "party=Democrat" "top-ai-harms" "010+011"}} to {{.GroupShare "party=Republican" "top-ai-harms" "010+011"}} on a top priority alone.
+Still, the gap is small beside the parties' gaps on immigration and climate change, where Republicans lead by {{.Gap "party=Republican" "party=Democrat" "any-immigration" "010+011"}} and Democrats by {{.Gap "party=Democrat" "party=Republican" "any-climate" "010+011"}}.
 
 {{chart "how-much-of-a-priority-by-party"}}
 
 *Democrats are more likely than Republicans to say the government is doing too little about AI*{.finding}, on every issue and in every survey.
-The gap is widest on AI's environmental footprint ({{.Gap "party=Democrat" "party=Republican" "little-environment" "009+010"}}) and narrowest on American competitiveness ({{.Gap "party=Democrat" "party=Republican" "little-competitiveness" "009+010"}}), the issue where the fewest in either party say the government is doing too little.
+The gap is widest on AI's environmental footprint ({{.Gap "party=Democrat" "party=Republican" "little-environment" "010+011"}}) and narrowest on American competitiveness ({{.Gap "party=Democrat" "party=Republican" "little-competitiveness" "010+011"}}), the issue where the fewest in either party say the government is doing too little.
 
 {{chart "too-much-or-too-little-by-party"}}
