@@ -21,9 +21,8 @@
   const row = 1.25 * line; // a bar's row, the bar half of it
   const bar = row / 2;
   const tallRow = 1.5 * line; // a bar's row on a narrow chart, its name on a line above the bar
-  const totalRoom = 1.5 * line; // past a bar's end for its bucket's total
-  const chipLabel = 1.25 * line; // past a residual chip for its value
-  const nameGap = 1.5 * line; // between a bar's name and the center-side end of its bars
+  const valueGap = line / 4; // between a bar's or chip's end and its value, and from that value to the next mark
+  const nameGap = line / 2; // between a bar's name and the total at the near end of its bars
   const nameWidth = 6 * line; // a bar's name may take in the names' column before it wraps
   const endRoom = 4 * line; // the least room at a line chart's right for its end labels. A longer word widens it
   const labelGap = line / 4; // between a line's end and its label
@@ -397,7 +396,11 @@
     const named = bars.length > 1;
     const above = (width) => named && width < narrow;
     const colors = new Map();
-    const marks = (on) => [...whiskers(rows, type, on), ...chips(bars[0], rows, colors, type, on)];
+    // The room a value takes past its mark's end is its text's width as drawn, the widest in its column, between two gaps.
+    const room = (values) => once(() => valueGap + widest(values, type) + valueGap);
+    const negRoom = room(bars.map((b) => b.neg.value)), posRoom = room(bars.map((b) => b.pos.value));
+    const chipRooms = bars[0].resid.map((_, i) => room(bars.map((b) => b.resid[i].value)));
+    const marks = (on) => [...whiskers(rows, type, on), ...chips(bars[0], rows, colors, type, on, posRoom, chipRooms)];
     const series = [...stack(bars[0], rows, colors), ...marks(marksOn), ...headings(rows, type, above),
       ...(named ? namesAbove(rows, type, above) : [])];
     const most = (f) => Math.max(...bars.map(f));
@@ -407,17 +410,18 @@
     const captioned = cols.length > 1;
     const longest = once(() => named ? widest(bars.map((b) => b.label), type) : 0);
     const names = () => Math.min(longest(), nameWidth);
-    const left = (width) => named && !above(width) ? names() + nameGap : totalRoom;
+    const gap = () => negRoom() - valueGap + nameGap; // from a name to the grid: the negative total's room, then the names' gap
+    const left = (width) => named && !above(width) ? names() + gap() : negRoom();
     return {
       entries: entries(bars[0], colors),
       bands: marks,
       height: (width) => rows.length * (above(width) ? tallRow : row) + line / 2 + (captioned ? line / 2 : 0),
       layout: (width) => {
-        const fixed = totalRoom + cols.length * chipLabel;
-        const right = resid ? fixed + resid * (width - left(width) - fixed) / (neg + pos + resid) : totalRoom;
+        const fixed = posRoom() + chipRooms.reduce((t, r) => t + r(), 0);
+        const right = resid ? fixed + resid * (width - left(width) - fixed) / (neg + pos + resid) : posRoom();
         return {
           grid: { left: left(width), right },
-          yAxis: { axisLabel: { show: named && !above(width), width: names() } },
+          yAxis: { axisLabel: { show: named && !above(width), width: names(), margin: gap() } },
         };
       },
       option: {
@@ -429,7 +433,7 @@
           type: "category", inverse: true, data: rows.map((r) => r.head || r.label),
           axisTick: { show: false }, axisLine: { show: false },
           axisLabel: {
-            show: named, color: ink.text, fontSize: type.size, margin: nameGap, overflow: "break",
+            show: named, color: ink.text, fontSize: type.size, overflow: "break",
             formatter: (value, i) => rows[i].head ? "" : value,
           },
         },
@@ -478,7 +482,7 @@
         const tip = x(b[s].estimate + (marked ? b[s].moe : 0));
         return { type: "group", children: [
           ...(marked ? whisker(x(b[s].estimate - b[s].moe), tip, y) : []),
-          { type: "text", style: { text: b[s].value, x: tip + sign * line / 4, y, verticalAlign: "middle", align: sign > 0 ? "left" : "right",
+          { type: "text", style: { text: b[s].value, x: tip + sign * valueGap, y, verticalAlign: "middle", align: sign > 0 ? "left" : "right",
             fill: ink.text, fontSize: type.size, fontFamily: type.family } },
         ] };
       },
@@ -490,7 +494,7 @@
     return [stroke(x0, y, x1, y), stroke(x0, y - cap / 2, x0, y + cap / 2), stroke(x1, y - cap / 2, x1, y + cap / 2)];
   }
 
-  function chips(first, rows, colors, type, on) {
+  function chips(first, rows, colors, type, on, totalRoom, rooms) {
     const resid = first.resid;
     if (resid.length === 0) return [];
     resid.forEach((r, i) => colors.set(r.label, residual[Math.min(i, residual.length - 1)]));
@@ -507,9 +511,9 @@
         const b = bars[params.dataIndex].b;
         const cs = params.coordSys;
         const y = api.coord([0, api.value(1)])[1];
-        let x = cs.x + cs.width + totalRoom;
+        let x = cs.x + cs.width + totalRoom();
         const children = [];
-        const columns = most.map((m) => api.size([m, 0])[0] + chipLabel);
+        const columns = most.map((m, i) => api.size([m, 0])[0] + rooms[i]());
         const captioned = resid.length > 1 && captions().every((c, i) => c + line / 4 < columns[i]);
         b.resid.forEach((r, i) => {
           const w = api.size([r.estimate, 0])[0], m = api.size([r.moe, 0])[0];
@@ -517,7 +521,7 @@
           const column = columns[i];
           children.push({ type: "rect", shape: { x, y: y - bar / 2, width: w, height: bar }, style: { fill: colors.get(r.label) } });
           if (marked) children.push(...whisker(x + w - m, x + w + m, y));
-          children.push(text({ text: r.value, x: x + w + (marked ? m : 0) + line / 4, y, verticalAlign: "middle" }));
+          children.push(text({ text: r.value, x: x + w + (marked ? m : 0) + valueGap, y, verticalAlign: "middle" }));
           if (params.dataIndex === 0 && captioned) {
             children.push(text({ text: r.label, x, y: y - bar / 2 - line / 4, verticalAlign: "bottom" }));
           }
