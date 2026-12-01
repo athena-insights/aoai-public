@@ -6,6 +6,9 @@
 {{- /* The browser's title: the page's own, on the crosstabs with the wave's dates, then the site's name, on every page. */}}
 {{- define "title"}}{{.Title}}{{with .Crosstab}}: {{longDates .Wave}}{{end}} – Americans on AI{{end}}
 <title>{{template "title" .}}</title>
+{{- if .NoIndex}}
+<meta name="robots" content="noindex">
+{{- end}}
 {{- /* The link preview: the title again, a description, one line for the site, and the page and the card at the site's origin. */}}
 {{- $description := "Americans on AI is a project to understand Americans' evolving views on artificial intelligence."}}
 <meta name="description" content="{{$description}}">

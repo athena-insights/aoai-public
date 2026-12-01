@@ -5,6 +5,7 @@ type Page struct {
 	Title    string // the page's name: the browser's title, before the site's, and an inner page's heading
 	NavTitle string // what the site's navigation calls the page, such as Overall; none leaves it out
 	Document string // pages/<Document>.html: what the page says, and where each chart goes
+	NoIndex  bool   // adds a noindex tag, so search engines do not list the page
 	Charts   []Chart
 }
 
@@ -22,7 +23,7 @@ type Dimension struct {
 
 type Chart struct {
 	ID       string   // the page's name for it: its document places it by this, and it's its anchor
-	Title    string   // the editor's, one line; required
+	Title    string   // required, written by the editor. One line on the main pages; a mock-up title states the finding and may wrap
 	Subtitle string   // the editor's, optional: what the lines or bars are, when the title alone doesn't say
 	Form     Form     // Lines unless said otherwise
 	Measures []string // lines: keys in crosswalk/measures.tsv
@@ -30,6 +31,7 @@ type Chart struct {
 	Banner   Banner   // bars and ring: exactly one group, for a bar per item
 	Axis     Axis     // lines: Absolute unless said otherwise
 	Colors   Colors   // lines: Categorical unless said otherwise
+	Sample   string   // the wave or pool a bar or ring chart draws, or the last wave a line chart draws. Empty means the latest
 
 	Reference string
 

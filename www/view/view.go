@@ -17,6 +17,7 @@ type Page struct {
 	Origin     string    `json:"origin,omitempty"` // the address the site is served at, scheme and host, for the link preview; empty when none
 	Title      string    `json:"title"`
 	Document   string    `json:"document"`
+	NoIndex    bool      `json:"noindex,omitempty"` // adds a noindex tag, so search engines do not list the page
 	Nav        []NavItem `json:"nav"`
 	Latest     Sample    `json:"latest"`                // the latest wave, for a dateline
 	NextUpdate string    `json:"next_update,omitempty"` // the date the next survey's results are due, year-month-day, for a dateline

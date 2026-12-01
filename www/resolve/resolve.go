@@ -115,6 +115,7 @@ func root(path string) string {
 
 func (r *resolver) page(pg site.Page, pages []site.Page) (view.Page, error) {
 	vp := r.frame(pg.Path, pg.Title, pg.Document)
+	vp.NoIndex = pg.NoIndex
 	for _, other := range pages {
 		if other.NavTitle != "" {
 			vp.Nav = append(vp.Nav, view.NavItem{Title: other.NavTitle, Path: other.Path,
@@ -222,17 +223,25 @@ func (r *resolver) chart(sc site.Chart, ms []measure) (view.Chart, error) {
 	if len(ms) == 0 || len(b.Groups) == 0 {
 		return c, errors.New("a chart needs at least one measure and one group")
 	}
-	for _, w := range r.waves {
+	waves := r.waves
+	if sc.Sample != "" {
+		i := slices.IndexFunc(r.waves, func(s *sample) bool { return s.id == sc.Sample })
+		if i < 0 {
+			return c, fmt.Errorf("chart %q: wave %q is not in the roster", sc.ID, sc.Sample)
+		}
+		waves = r.waves[:i+1]
+	}
+	for _, w := range waves {
 		c.Samples = append(c.Samples, w.view())
 	}
-	c.Events = r.chartEvents()
+	c.Events = r.chartEvents(waves)
 	for _, m := range ms {
 		if m.rollup != "stats" && m.rollup != "nets" {
 			return c, fmt.Errorf("%s: rollup %q must be stats or nets", m.where, m.rollup)
 		}
 		for _, g := range b.Groups {
 			var s view.Series
-			for _, w := range r.waves {
+			for _, w := range waves {
 				p, net, err := point(w, g, m)
 				if err != nil {
 					return c, err
@@ -302,7 +311,7 @@ func (r *resolver) chart(sc site.Chart, ms []measure) (view.Chart, error) {
 				}
 			}
 			for wi, p := range c.Series[i].Points {
-				row := chartRow(r.waves[wi], b.Groups[gi], ms[mi].item, ms[mi].key, kind, p)
+				row := chartRow(waves[wi], b.Groups[gi], ms[mi].item, ms[mi].key, kind, p)
 				row.GroupLabel, row.Label = groups[gi], ws[mi].key
 				c.Rows = append(c.Rows, row)
 			}
@@ -329,9 +338,9 @@ func (r *resolver) chart(sc site.Chart, ms []measure) (view.Chart, error) {
 	return c, nil
 }
 
-func (r *resolver) chartEvents() []view.Event {
+func (r *resolver) chartEvents(waves []*sample) []view.Event {
 	var out []view.Event
-	first, last := r.waves[0], r.waves[len(r.waves)-1]
+	first, last := waves[0], waves[len(waves)-1]
 	for _, e := range r.events {
 		if e.Date >= first.fieldStart && e.Date <= last.fieldEnd {
 			out = append(out, view.Event{Date: e.Date, Name: e.Name})
@@ -419,6 +428,14 @@ func (r *resolver) bars(sc site.Chart) (view.Chart, error) {
 		}
 	}
 	w := r.latestPool()
+	if sc.Sample != "" {
+		all := r.samples()
+		i := slices.IndexFunc(all, func(s *sample) bool { return s.id == sc.Sample })
+		if i < 0 {
+			return c, fmt.Errorf("chart %q: sample %q is not in the roster", sc.ID, sc.Sample)
+		}
+		w = all[i]
+	}
 	c.Samples = []view.Sample{w.view()}
 	q := question(sc.Items)
 	for _, rw := range rows {

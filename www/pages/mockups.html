@@ -1,0 +1,24 @@
+{{define "content"}}
+<header>
+	<h1>{{.Title}}</h1>
+	<p>
+		We draft charts here for use outside this site, such as in our newsletter.
+	</p>
+</header>
+<section aria-labelledby="d2026-12-01">
+	<h2 id="d2026-12-01"><time datetime="2026-12-01">December 1, 2026</time></h2>
+	{{template "chart" (.Chart "ai-harms-top-priority-by-party-2026-12-01")}}
+	{{template "chart" (.Chart "loss-of-control-already-happening-2026-12-01")}}
+	{{template "chart" (.Chart "loss-of-control-already-happening-by-sex-2026-12-01")}}
+</section>
+<section aria-labelledby="d2026-11-17">
+	<h2 id="d2026-11-17"><time datetime="2026-11-17">November 17, 2026</time></h2>
+	{{template "chart" (.Chart "concerned-by-party-2026-11-17")}}
+	{{template "chart" (.Chart "ai-harms-top-priority-by-party-2026-11-17")}}
+	{{template "chart" (.Chart "jobs-and-children-by-party-2026-11-17")}}
+</section>
+<section aria-labelledby="d2026-11-03">
+	<h2 id="d2026-11-03"><time datetime="2026-11-03">November 3, 2026</time></h2>
+	{{template "chart" (.Chart "government-doing-more-by-party-2026-11-03")}}
+</section>
+{{end}}

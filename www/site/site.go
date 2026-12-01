@@ -23,6 +23,7 @@ var (
 var Events = []Event{
 	{Date: "2026-07-21", Name: "OpenAI's Hugging Face disclosure"},
 	{Date: "2026-09-08", Name: "Jacob Coxon's resignation"},
+	{Date: "2026-11-03", Name: "Midterm elections"},
 }
 
 // Overview is every block for all adults: pages/overview.html.
@@ -203,7 +204,7 @@ var ColorsPage = Page{Path: "/colors/", Title: "Colors", Document: "colors"}
 
 // Pages is every page on the site; those in the site's navigation come first, in
 // its order.
-var Pages = []Page{Overview, ByGroup, Methodology, Data, About, PrivacyNotice, ColorsPage}
+var Pages = []Page{Overview, ByGroup, Methodology, Data, About, PrivacyNotice, ColorsPage, Mockups}
 
 // TrackerCrosstabs is the tracker's crosstabs, under crosstabs/ so that other
 // studies' can sit beside them: pages/crosstabs.html around every wave's tables.
