@@ -31,6 +31,7 @@
   const dot = 7; // a point on a line, and a news event's glyph on the time axis, across
   const ringRadius = 2 * line; // a ring's outer radius; its band is as wide as a bar
   const scale = 2; // the saved image's pixels per pixel of the page: twice, for a screen's sake
+  const squareSide = 20 * line; // a square image's side on the page, its margins counted; a chart too tall for it gets a longer one
   const ink = { text: color("--ink-2"), gray: color("--ink-3"), grid: color("--chart-grid"), baseline: color("--chart-axis"),
     surface: color("--paper"), rule: color("--rule") };
   const total = color("--ink"); // a net bucket's total among its responses' lines, or a reference group
@@ -69,12 +70,12 @@
       key.append(li);
     }
     plot.before(key);
-    fig.querySelector(".downloads").append(download(fig));
+    fig.querySelector(".downloads").append(download(fig, plot, !drawn.height));
     if (drawn.height) plot.style.height = drawn.height(plot.clientWidth) + "px";
     return { plot, drawn, sw };
   }
 
-  function download(fig) {
+  function download(fig, plot, stretches) { // stretches: the plot takes any height, as a line chart's does
     const b = document.createElement("button");
     b.type = "button";
     b.className = "download";
@@ -86,22 +87,76 @@
       b.setAttribute("aria-label", name);
     };
     say("Image", "Download image as PNG");
-    b.addEventListener("click", async () => {
+    b.addEventListener("click", async (click) => {
       b.disabled = true;
+      let restore;
       try {
+        if (click.shiftKey) restore = await squareUp(fig, plot, stretches); // with Shift held, the image is a square
         const snap = await fetchSnapdom();
         const shot = await snap(fig, { exclude: [".downloads"], excludeMode: "remove", backgroundColor: ink.surface });
         const gutter = fig.firstElementChild.getBoundingClientRect().left - fig.getBoundingClientRect().left;
-        await save(inset(await rasterize(shot, fig), scale * Math.max(line - gutter, 0), scale * line), `americans-on-ai-${fig.id}.png`);
+        const image = inset(await rasterize(shot, fig), scale * Math.max(line - gutter, 0), scale * line);
+        if (restore) restore();
+        await save(restore ? squared(image) : image, `americans-on-ai-${fig.id}${restore ? "-square" : ""}.png`);
         say("Image", "Download image as PNG");
       } catch (e) {
         console.error(e);
         say("Retry", "Download failed, try again");
       } finally {
+        if (restore) restore();
         b.disabled = false;
       }
     });
     return b;
+  }
+
+  // Lays the figure out as a square for its image, and returns what puts the page back. The figure is as wide
+  // as the square's side less the image's margins; one taller than that widens until it fits, and a line chart's
+  // plot grows to fill a shorter one. Bars and rings keep the height their rows give them, and squared() pads the rest.
+  async function squareUp(fig, plot, stretches) {
+    const held = { width: fig.style.width, maxWidth: fig.style.maxWidth, height: plot.style.height };
+    const restore = () => {
+      fig.style.width = held.width;
+      fig.style.maxWidth = held.maxWidth;
+      plot.style.height = held.height;
+    };
+    const settle = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))); // the plot's observer redraws the chart in between
+    const margin = () => { // what the image adds at each side of the figure: a line, less the gutter a narrow window's figure already has
+      const gutter = fig.firstElementChild.getBoundingClientRect().left - fig.getBoundingClientRect().left;
+      return Math.max(line - gutter, 0);
+    };
+    const spare = () => { // how far the image's height falls short of its width, its margins counted: a line above and below
+      const frame = fig.getBoundingClientRect();
+      return frame.width + 2 * margin() - (frame.height + 2 * line);
+    };
+    try {
+      fig.style.maxWidth = "none";
+      fig.style.width = squareSide - 2 * margin() + "px";
+      await settle();
+      for (let tries = 0; spare() < -1 && tries < 3; tries++) {
+        fig.style.width = fig.getBoundingClientRect().width - spare() + "px";
+        await settle();
+      }
+      if (spare() > 1 && stretches) {
+        plot.style.height = plot.getBoundingClientRect().height + spare() + "px";
+        await settle();
+      }
+    } catch (e) {
+      restore();
+      throw e;
+    }
+    return restore;
+  }
+
+  function squared(capture) {
+    const side = Math.max(capture.width, capture.height);
+    const out = document.createElement("canvas");
+    out.width = out.height = side;
+    const ctx = out.getContext("2d");
+    ctx.fillStyle = ink.surface;
+    ctx.fillRect(0, 0, side, side);
+    ctx.drawImage(capture, Math.round((side - capture.width) / 2), Math.round((side - capture.height) / 2));
+    return out;
   }
 
   function inset(capture, x, y) {
