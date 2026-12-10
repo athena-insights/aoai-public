@@ -188,7 +188,7 @@
     img.decoding = "sync";
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(root))}`;
     await img.decode();
-    img.style.cssText = "position:fixed;left:-99999px;top:-99999px;pointer-events:none";
+    img.style.cssText = "position:fixed;left:-99999px;top:-99999px;max-width:none;pointer-events:none"; // max-width: under the page's own for images, WebKit draws a window narrower than the image only its top left corner
     document.body.append(img);
     try {
       const out = document.createElement("canvas");
