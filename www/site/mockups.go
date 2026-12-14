@@ -11,17 +11,17 @@ package site
 // a wave before the rest of the site shows it.
 var Mockups = Page{Path: "/mockups/", Title: "Mock-ups", Document: "mockups", NoIndex: true, Mockups: true,
 	Charts: []Chart{
-		// December 14, 2026
-		{ID: "very-concerned-by-party-2026-12-14", Title: "About a third of Americans are very concerned about AI", Subtitle: "Share who say they are very concerned about AI's growing role in society",
+		// December 15, 2026
+		{ID: "very-concerned-by-party-2026-12-15", Title: "About a third of Americans are very concerned about AI", Subtitle: "Share who say they are very concerned about AI's growing role in society",
 			Measures: []string{"very-concerned"}, Banner: DemsReps, Axis: Fitted, Reference: "total", Sample: "012"},
-		{ID: "top-priorities-over-time-2026-12-14", Title: "AI harms now tied in third as a top government priority", Subtitle: "Share who call each issue a top priority for the government",
+		{ID: "top-priorities-over-time-2026-12-15", Title: "AI harms now tied in third as a top government priority", Subtitle: "Share who call each issue a top priority for the government",
 			Measures: []string{"top-inflation", "top-healthcare", "top-ai-harms", "top-crime", "top-jobs", "top-immigration", "top-climate"},
 			Banner:   All, Axis: Fitted, Lead: "top-ai-harms", Sample: "012"},
-		{ID: "top-priorities-2026-12-14", Title: "AI harms now tied in third as a top government priority", Subtitle: "Share who call each issue a top priority for the government", Form: Bars,
+		{ID: "top-priorities-2026-12-15", Title: "AI harms now tied in third as a top government priority", Subtitle: "Share who call each issue a top priority for the government", Form: Bars,
 			Items: []string{"q_priorities:inflation", "q_priorities:healthcare", "q_priorities:ai_harms", "q_priorities:crime",
 				"q_priorities:jobs", "q_priorities:immigration", "q_priorities:climate"},
 			Banner: All, Response: "Top priority", Sample: "012"},
-		{ID: "coming-whether-we-want-it-or-not-2026-12-14", Title: "Most Americans say AI is coming whether we want it or not", Subtitle: "Share of adults who choose each statement about AI", Form: Ring,
+		{ID: "coming-whether-we-want-it-or-not-2026-12-15", Title: "Most Americans say AI is coming whether we want it or not", Subtitle: "Share of adults who choose each statement about AI", Form: Ring,
 			Items: []string{"q_agency:response"}, Banner: All, Sample: "012"},
 
 		// December 1, 2026
