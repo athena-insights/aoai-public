@@ -6,8 +6,24 @@ package site
 // To add a batch, put its charts at the top of the list under a comment with the
 // date. End each chart's ID with that date, because IDs must be unique on the page.
 // Set Sample on every chart so it does not change when later waves are added.
-var Mockups = Page{Path: "/mockups/", Title: "Mock-ups", Document: "mockups", NoIndex: true,
+//
+// The page's charts read the mkfile's MOCKUP_WAVES and MOCKUP_POOLS, which can include
+// a wave before the rest of the site shows it.
+var Mockups = Page{Path: "/mockups/", Title: "Mock-ups", Document: "mockups", NoIndex: true, Mockups: true,
 	Charts: []Chart{
+		// December 14, 2026
+		{ID: "very-concerned-by-party-2026-12-14", Title: "About a third of Americans are very concerned about AI", Subtitle: "Share who say they are very concerned about AI's growing role in society",
+			Measures: []string{"very-concerned"}, Banner: DemsReps, Axis: Fitted, Reference: "total", Sample: "012"},
+		{ID: "top-priorities-over-time-2026-12-14", Title: "AI harms now tied in third as a top government priority", Subtitle: "Share who call each issue a top priority for the government",
+			Measures: []string{"top-inflation", "top-healthcare", "top-ai-harms", "top-crime", "top-jobs", "top-immigration", "top-climate"},
+			Banner:   All, Axis: Fitted, Lead: "top-ai-harms", Sample: "012"},
+		{ID: "top-priorities-2026-12-14", Title: "AI harms now tied in third as a top government priority", Subtitle: "Share who call each issue a top priority for the government", Form: Bars,
+			Items: []string{"q_priorities:inflation", "q_priorities:healthcare", "q_priorities:ai_harms", "q_priorities:crime",
+				"q_priorities:jobs", "q_priorities:immigration", "q_priorities:climate"},
+			Banner: All, Response: "Top priority", Sample: "012"},
+		{ID: "coming-whether-we-want-it-or-not-2026-12-14", Title: "Most Americans say AI is coming whether we want it or not", Subtitle: "Share of adults who choose each statement about AI", Form: Ring,
+			Items: []string{"q_agency:response"}, Banner: All, Sample: "012"},
+
 		// December 1, 2026
 		{ID: "ai-harms-top-priority-by-party-2026-12-01", Title: "A record share of Americans say AI harms should be a top priority", Subtitle: "Share who say dealing with harms from AI should be a top priority for the government",
 			Measures: []string{"top-ai-harms"}, Banner: DemsReps, Axis: Fitted, Reference: "total", Sample: "011"},

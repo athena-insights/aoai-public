@@ -6,6 +6,7 @@ type Page struct {
 	NavTitle string // what the site's navigation calls the page, such as Overall; none leaves it out
 	Document string // pages/<Document>.html: what the page says, and where each chart goes
 	NoIndex  bool   // adds a noindex tag, so search engines do not list the page
+	Mockups  bool   // a page of mock-ups: its charts read the mkfile's MOCKUP_WAVES and MOCKUP_POOLS, not WAVES and POOLS
 	Charts   []Chart
 }
 
@@ -28,7 +29,9 @@ type Chart struct {
 	Form     Form     // Lines unless said otherwise
 	Measures []string // lines: keys in crosswalk/measures.tsv
 	Items    []string // bars and ring: items of one question, as the rollups name them
+	Response string   // bars: the one response each bar shows, as the rollups spell it. Empty means every response
 	Banner   Banner   // bars and ring: exactly one group, for a bar per item
+	Lead     string   // lines of several measures for one group: the measure drawn in the accent, with the others in gray. Empty means none
 	Axis     Axis     // lines: Absolute unless said otherwise
 	Colors   Colors   // lines: Categorical unless said otherwise
 	Sample   string   // the wave or pool a bar or ring chart draws, or the last wave a line chart draws. Empty means the latest

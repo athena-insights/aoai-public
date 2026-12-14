@@ -8,9 +8,10 @@ import (
 )
 
 type chartJSON struct {
-	Form   string       `json:"form"`           // "lines", "bars" or "ring"
-	Axis   string       `json:"axis,omitempty"` // lines: "absolute" or "fitted"
-	Per    string       `json:"per,omitempty"`  // bars: "item" or "group", what each bar is
+	Form   string       `json:"form"`             // "lines", "bars" or "ring"
+	Axis   string       `json:"axis,omitempty"`   // lines: "absolute" or "fitted"
+	Per    string       `json:"per,omitempty"`    // bars: "item" or "group", what each bar is
+	Single bool         `json:"single,omitempty"` // bars: each bar shows one response, not every response
 	Series []seriesJSON `json:"series,omitempty"`
 	Bars   []barJSON    `json:"bars,omitempty"`
 	Events []eventJSON  `json:"events,omitempty"` // lines: the news events the chart marks
@@ -22,6 +23,7 @@ type seriesJSON struct {
 	Step   int         `json:"step"`
 	Total  bool        `json:"total,omitempty"` // with net colors: a bucket's total
 	Ref    bool        `json:"ref,omitempty"`   // the chart's reference group, in dark ink
+	Lead   bool        `json:"lead,omitempty"`  // the chart's lead measure, in the accent, with the other lines in gray
 	Group  string      `json:"group,omitempty"` // when lines are groups: the group, which keeps its color
 	Points []pointJSON `json:"points"`
 }
@@ -75,7 +77,7 @@ func chartData(c view.Chart) (chartJSON, error) {
 	}
 	out := chartJSON{Form: "lines", Axis: c.Axis}
 	for _, s := range c.Series {
-		sj := seriesJSON{Label: s.Label, Side: s.Side, Step: s.Step, Total: s.Total, Ref: s.Ref, Group: s.Group}
+		sj := seriesJSON{Label: s.Label, Side: s.Side, Step: s.Step, Total: s.Total, Ref: s.Ref, Lead: s.Lead, Group: s.Group}
 		for _, p := range s.Points {
 			w, ok := waves[p.Sample]
 			if !ok {
@@ -100,13 +102,13 @@ func barsData(c view.Chart) chartJSON {
 		return responseJSON{r.Label, r.Side, r.Step, r.Point.Estimate, r.Point.MOE, percent(r.Point.Estimate, false), estimate(r.Point, false)}
 	}
 	all := func(rs []view.Response) []responseJSON {
-		var out []responseJSON
+		out := []responseJSON{} // empty, not null, for a bar with no residuals
 		for _, r := range rs {
 			out = append(out, one(r))
 		}
 		return out
 	}
-	out := chartJSON{Form: c.Form, Per: c.Per}
+	out := chartJSON{Form: c.Form, Per: c.Per, Single: c.Single}
 	for _, b := range c.Bars {
 		out.Bars = append(out.Bars, barJSON{b.Label, b.Heading, b.Item, b.Group, respondents(b.Pos.Point.Base),
 			all(b.Responses), one(b.Neg), one(b.Pos), all(b.Resid)})

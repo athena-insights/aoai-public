@@ -21,19 +21,21 @@ type Inputs struct {
 }
 
 type resolver struct {
-	cw         *crosswalk
-	waves      []*sample // in -waves order
-	pools      []*sample // in -pools order
-	nextUpdate string    // -next-update, a date or empty
-	origin     string    // -origin, the site's address or empty
-	events     []site.Event
+	cw          *crosswalk
+	waves       []*sample // in -waves order
+	pools       []*sample // in -pools order
+	mockupWaves []*sample // in -mockup-waves order: the waves a page of mock-ups can draw
+	mockupPools []*sample // in -mockup-pools order
+	nextUpdate  string    // -next-update, a date or empty
+	origin      string    // -origin, the site's address or empty
+	events      []site.Event
 }
 
 func (r *resolver) samples() []*sample { return slices.Concat(r.waves, r.pools) }
 
 func (r *resolver) latestPool() *sample { return r.pools[len(r.pools)-1] }
 
-func Site(in Inputs, pages []site.Page, crosstabs site.Crosstabs, events []site.Event, waves, pools []string, nextUpdate, origin string) (*view.Site, error) {
+func Site(in Inputs, pages []site.Page, crosstabs site.Crosstabs, events []site.Event, waves, pools, mockupWaves, mockupPools []string, nextUpdate, origin string) (*view.Site, error) {
 	cw, err := loadCrosswalk(in.Crosswalk)
 	if err != nil {
 		return nil, err
@@ -61,28 +63,12 @@ func Site(in Inputs, pages []site.Page, crosstabs site.Crosstabs, events []site.
 			return nil, fmt.Errorf("-next-update: %v", err)
 		}
 	}
-	listed := map[string]bool{}
-	for _, id := range waves {
-		if listed[id] {
-			return nil, fmt.Errorf("-waves: wave %s is listed twice", id)
-		}
-		listed[id] = true
-		w, err := loadWave(in.Data, id)
-		if err != nil {
-			return nil, fmt.Errorf("-waves: wave %s: %v", id, err)
-		}
-		r.waves = append(r.waves, w)
+	loaded := map[string]*sample{}
+	if r.waves, r.pools, err = loadRoster(in.Data, "-waves", "-pools", waves, pools, loaded); err != nil {
+		return nil, err
 	}
-	for _, id := range pools {
-		if listed[id] {
-			return nil, fmt.Errorf("-pools: pool %s is listed twice", id)
-		}
-		listed[id] = true
-		p, err := loadPool(in.Data, id)
-		if err != nil {
-			return nil, fmt.Errorf("-pools: pool %s: %v", id, err)
-		}
-		r.pools = append(r.pools, p)
+	if r.mockupWaves, r.mockupPools, err = loadRoster(in.Data, "-mockup-waves", "-mockup-pools", mockupWaves, mockupPools, loaded); err != nil {
+		return nil, err
 	}
 
 	s := &view.Site{Measures: map[string]view.Measure{}}
@@ -104,6 +90,37 @@ func Site(in Inputs, pages []site.Page, crosstabs site.Crosstabs, events []site.
 	}
 	s.Pages = append(s.Pages, xt...)
 	return s, nil
+}
+
+// loadRoster loads the waves and pools that two flags name. A wave or pool that an
+// earlier roster loaded is taken from loaded, not read again.
+func loadRoster(data, wavesFlag, poolsFlag string, waves, pools []string, loaded map[string]*sample) (ws, ps []*sample, err error) {
+	listed := map[string]bool{}
+	for _, id := range waves {
+		if listed[id] {
+			return nil, nil, fmt.Errorf("%s: wave %s is listed twice", wavesFlag, id)
+		}
+		listed[id] = true
+		if loaded[id] == nil {
+			if loaded[id], err = loadWave(data, id); err != nil {
+				return nil, nil, fmt.Errorf("%s: wave %s: %v", wavesFlag, id, err)
+			}
+		}
+		ws = append(ws, loaded[id])
+	}
+	for _, id := range pools {
+		if listed[id] {
+			return nil, nil, fmt.Errorf("%s: pool %s is listed twice", poolsFlag, id)
+		}
+		listed[id] = true
+		if loaded[id] == nil {
+			if loaded[id], err = loadPool(data, id); err != nil {
+				return nil, nil, fmt.Errorf("%s: pool %s: %v", poolsFlag, id, err)
+			}
+		}
+		ps = append(ps, loaded[id])
+	}
+	return ws, ps, nil
 }
 
 func root(path string) string {
@@ -135,10 +152,11 @@ func (r *resolver) page(pg site.Page, pages []site.Page) (view.Page, error) {
 		named[sc.ID] = true
 		var c view.Chart
 		var err error
-		if sc.Form == site.Bars || sc.Form == site.Ring {
-			c, err = r.bars(sc)
-		} else {
-			c, err = r.lines(sc)
+		switch sc.Form {
+		case site.Bars, site.Ring:
+			c, err = r.bars(sc, pg.Mockups)
+		default:
+			c, err = r.lines(sc, pg.Mockups)
 		}
 		if err != nil {
 			return vp, fmt.Errorf("chart %s: %v", sc.ID, err)
@@ -197,7 +215,7 @@ func (r *resolver) measure(m measure) (view.Measure, error) {
 	return vm, nil
 }
 
-func (r *resolver) lines(sc site.Chart) (view.Chart, error) {
+func (r *resolver) lines(sc site.Chart, mockups bool) (view.Chart, error) {
 	var ms []measure
 	for _, name := range sc.Measures {
 		m, ok := r.cw.measures[name]
@@ -206,7 +224,7 @@ func (r *resolver) lines(sc site.Chart) (view.Chart, error) {
 		}
 		ms = append(ms, m)
 	}
-	return r.chart(sc, ms)
+	return r.chart(sc, ms, mockups)
 }
 
 type words struct {
@@ -214,7 +232,7 @@ type words struct {
 	wording   string // the item as asked, if its question has several items
 }
 
-func (r *resolver) chart(sc site.Chart, ms []measure) (view.Chart, error) {
+func (r *resolver) chart(sc site.Chart, ms []measure, mockups bool) (view.Chart, error) {
 	b := sc.Banner
 	c := view.Chart{ID: sc.ID, Form: "lines", Axis: "absolute", Title: sc.Title, Subtitle: sc.Subtitle}
 	if sc.Axis == site.Fitted {
@@ -223,13 +241,16 @@ func (r *resolver) chart(sc site.Chart, ms []measure) (view.Chart, error) {
 	if len(ms) == 0 || len(b.Groups) == 0 {
 		return c, errors.New("a chart needs at least one measure and one group")
 	}
-	waves := r.waves
+	waves, _ := r.roster(mockups)
 	if sc.Sample != "" {
-		i := slices.IndexFunc(r.waves, func(s *sample) bool { return s.id == sc.Sample })
+		i := slices.IndexFunc(waves, func(s *sample) bool { return s.id == sc.Sample })
 		if i < 0 {
 			return c, fmt.Errorf("chart %q: wave %q is not in the roster", sc.ID, sc.Sample)
 		}
-		waves = r.waves[:i+1]
+		waves = waves[:i+1]
+	}
+	if len(waves) == 0 {
+		return c, fmt.Errorf("chart %q: the roster has no waves", sc.ID)
 	}
 	for _, w := range waves {
 		c.Samples = append(c.Samples, w.view())
@@ -326,6 +347,13 @@ func (r *resolver) chart(sc site.Chart, ms []measure) (view.Chart, error) {
 			return c, err
 		}
 	}
+	if sc.Lead != "" {
+		mi := slices.Index(sc.Measures, sc.Lead)
+		if mi < 0 || len(ms) < 2 || len(b.Groups) != 1 {
+			return c, fmt.Errorf("the lead, %q, must be one of two or more measures for one group", sc.Lead)
+		}
+		c.Series[mi].Lead = true
+	}
 	if sc.Reference != "" {
 		gi := slices.Index(b.Groups, sc.Reference)
 		if gi < 0 || len(b.Groups) < 2 {
@@ -378,7 +406,7 @@ func widen(m view.MOE, g string, p view.Point) view.MOE {
 	return m
 }
 
-func (r *resolver) bars(sc site.Chart) (view.Chart, error) {
+func (r *resolver) bars(sc site.Chart, mockups bool) (view.Chart, error) {
 	c := view.Chart{ID: sc.ID, Form: "bars", Title: sc.Title, Subtitle: sc.Subtitle}
 
 	form := "a bar chart"
@@ -394,6 +422,8 @@ func (r *resolver) bars(sc site.Chart) (view.Chart, error) {
 	switch {
 	case len(sc.Items) == 0:
 		return c, fmt.Errorf("%s needs at least one item", form)
+	case sc.Response != "" && sc.Form == site.Ring:
+		return c, errors.New("a ring shows every response, so it can't name one")
 	case len(sc.Dimensions) == 0:
 		if len(sc.Banner.Groups) != 1 {
 			return c, fmt.Errorf("banner %q: %s shows its items for exactly one group", sc.Banner.ID, form)
@@ -427,14 +457,9 @@ func (r *resolver) bars(sc site.Chart) (view.Chart, error) {
 			}
 		}
 	}
-	w := r.latestPool()
-	if sc.Sample != "" {
-		all := r.samples()
-		i := slices.IndexFunc(all, func(s *sample) bool { return s.id == sc.Sample })
-		if i < 0 {
-			return c, fmt.Errorf("chart %q: sample %q is not in the roster", sc.ID, sc.Sample)
-		}
-		w = all[i]
+	w, err := r.barSample(sc, mockups)
+	if err != nil {
+		return c, err
 	}
 	c.Samples = []view.Sample{w.view()}
 	q := question(sc.Items)
@@ -455,11 +480,21 @@ func (r *resolver) bars(sc site.Chart) (view.Chart, error) {
 		if err != nil {
 			return c, fmt.Errorf("banner %q: %v", rw.banner, err)
 		}
-
-		for _, rs := range []struct {
+		parts := []struct {
 			rs   []view.Response
 			kind string
-		}{{bar.Responses, "share"}, {bar.Resid, "residual"}, {[]view.Response{bar.Neg, bar.Pos}, "total"}} {
+		}{{bar.Responses, "share"}, {bar.Resid, "residual"}, {[]view.Response{bar.Neg, bar.Pos}, "total"}}
+		if sc.Response != "" {
+			one, kind, err := response(bar, sc.Response)
+			if err != nil {
+				return c, fmt.Errorf("item %s: %v", rw.item, err)
+			}
+			bar.Responses, bar.Resid, bar.Neg, bar.Pos = []view.Response{one}, nil, view.Response{}, one
+			parts, c.Single = parts[:1], true
+			parts[0].rs, parts[0].kind = bar.Responses, kind
+		}
+
+		for _, rs := range parts {
 			for _, p := range rs.rs {
 				c.MOE = widen(c.MOE, rw.group, p.Point)
 				d := chartRow(w, rw.group, rw.item, p.Key, rs.kind, p.Point)
@@ -492,6 +527,49 @@ func (r *resolver) bars(sc site.Chart) (view.Chart, error) {
 	return c, nil
 }
 
+// roster is the waves and pools a page's charts can draw: the site's, or for a page
+// of mock-ups, the mock-ups'.
+func (r *resolver) roster(mockups bool) (waves, pools []*sample) {
+	if mockups {
+		return r.mockupWaves, r.mockupPools
+	}
+	return r.waves, r.pools
+}
+
+// barSample is the wave or pool a bar or ring chart draws: the latest pool
+// in the page's roster, unless the chart names one.
+func (r *resolver) barSample(sc site.Chart, mockups bool) (*sample, error) {
+	waves, pools := r.roster(mockups)
+	if sc.Sample == "" {
+		if len(pools) == 0 {
+			return nil, fmt.Errorf("chart %q: the roster has no pools, so the chart must name its sample", sc.ID)
+		}
+		return pools[len(pools)-1], nil
+	}
+	all := slices.Concat(waves, pools)
+	i := slices.IndexFunc(all, func(s *sample) bool { return s.id == sc.Sample })
+	if i < 0 {
+		return nil, fmt.Errorf("chart %q: sample %q is not in the roster", sc.ID, sc.Sample)
+	}
+	return all[i], nil
+}
+
+// response finds the one response a bar chart names among a bar's, and says what
+// kind of row it is in the chart's data.
+func response(bar view.Bar, key string) (view.Response, string, error) {
+	for _, r := range bar.Responses {
+		if r.Key == key {
+			return r, "share", nil
+		}
+	}
+	for _, r := range bar.Resid {
+		if r.Key == key {
+			return r, "residual", nil
+		}
+	}
+	return view.Response{}, "", fmt.Errorf("%q is not one of its responses", key)
+}
+
 func ring(c view.Chart) (view.Chart, error) {
 	if len(c.Bars) != 1 {
 		return c, fmt.Errorf("a ring shows one item for one group, not %d", len(c.Bars))
@@ -502,6 +580,11 @@ func ring(c view.Chart) (view.Chart, error) {
 	}
 	if sides["neg"] != 1 || sides["pos"] != 1 {
 		return c, fmt.Errorf("a ring's question has one response in each bucket of its net, not %d and %d: a scale takes a bar", sides["neg"], sides["pos"])
+	}
+	// A ring's responses are statements, which its legend shortens: we list them under
+	// the ring as they were asked, in the legend's order.
+	for _, r := range slices.Concat(c.Bars[0].Responses, c.Bars[0].Resid) {
+		c.Wordings = appendWording(c.Wordings, r.Key)
 	}
 	c.Form = "ring"
 	return c, nil

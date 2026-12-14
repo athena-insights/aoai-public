@@ -46,10 +46,11 @@ type NavItem struct {
 }
 
 type Chart struct {
-	ID       string   `json:"id"`            // the page's name for it, which its document places it by
-	Form     string   `json:"form"`          // "lines", "bars" or "ring"
-	Axis     string   `json:"axis"`          // lines: "absolute" or "fitted"
-	Per      string   `json:"per,omitempty"` // bars: "item" or "group", what each bar is
+	ID       string   `json:"id"`               // the page's name for it, which its document places it by
+	Form     string   `json:"form"`             // "lines", "bars" or "ring"
+	Axis     string   `json:"axis"`             // lines: "absolute" or "fitted"
+	Per      string   `json:"per,omitempty"`    // bars: "item" or "group", what each bar is
+	Single   bool     `json:"single,omitempty"` // bars: each bar shows one response, not every response
 	Title    string   `json:"title"`
 	Subtitle string   `json:"subtitle,omitempty"`
 	Wordings []string `json:"wordings,omitempty"` // every item the chart measures as it was asked, in the chart's order, where its question asks several
@@ -110,6 +111,7 @@ type Series struct {
 	Step   int     `json:"step,omitempty"`  // with net colors: 0 for its side's most extreme response
 	Total  bool    `json:"total,omitempty"` // with net colors: a bucket's total, not a response
 	Ref    bool    `json:"ref,omitempty"`   // the chart's reference group, drawn in dark ink
+	Lead   bool    `json:"lead,omitempty"`  // the chart's lead measure, drawn in the accent, with the other lines in gray
 	Group  string  `json:"group,omitempty"` // when lines are groups: the group, such as party=Democrat, which keeps its color in every chart
 	Net    bool    `json:"net"`             // a net (one bucket minus another), not a share
 	Points []Point `json:"points"`

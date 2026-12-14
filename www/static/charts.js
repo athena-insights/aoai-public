@@ -38,7 +38,8 @@
     min: (e) => Math.max(0, Math.floor(e.min / 10) * 10),
     max: (e) => Math.min(100, Math.ceil(e.max / 10) * 10),
   };
-  const endLabelsUpTo = 4; // lines; past that, the legend alone names them
+  const endLabelsUpTo = 4; // lines; past that, the legend alone names them, unless the chart has a lead
+  const lead = { color: color("--pos-0"), width: 3 }; // a chart's lead line, in the accent and heavier; its other lines are gray
   const bandOpacity = parseFloat(token("--band-opacity")); // a line's margin-of-error band, in the line's color
   const narrow = 16 * line; // narrower line charts drop their end labels, and bars' names go above their bars
 
@@ -279,11 +280,12 @@
   }
 
   function lines(data, type) {
-    const labels = data.series.length <= endLabelsUpTo;
+    const led = data.series.some((s) => s.lead);
+    const labels = led || data.series.length <= endLabelsUpTo;
     const room = once(() => Math.max(endRoom, widest(data.series.flatMap((s) => s.label.split(" ")), type) + labelGap + line / 4));
     let next = 0;
     const styles = data.series.map((s) =>
-      s.total || s.ref ? { color: total } : s.side === "resid" ? { color: ink.gray } : s.side ? { color: shade(s.side, s.step) } :
+      s.lead ? lead : led ? { color: ink.gray } : s.total || s.ref ? { color: total } : s.side === "resid" ? { color: ink.gray } : s.side ? { color: shade(s.side, s.step) } :
       group(s.group) ? { color: group(s.group) } : category[next++ % category.length]);
     const colors = styles.map((x) => x.color);
     const band = (on) => bands(data, colors, on);
@@ -323,11 +325,12 @@
           name: s.label,
           type: "line",
           data: s.points.map((p) => ({ value: [p.date, p.estimate], p })),
-          lineStyle: { width: 2, type: styles[i].dash === "dashed" ? [6, 4] : "solid" },
+          lineStyle: { width: styles[i].width || 2, type: styles[i].dash === "dashed" ? [6, 4] : "solid" },
+          z: s.lead ? 3 : 2,
           symbol: "circle",
           symbolSize: dot,
           itemStyle: { borderColor: ink.surface, borderWidth: 1.5 },
-          endLabel: { formatter: "{a}", color: ink.text, distance: labelGap, overflow: "break" },
+          endLabel: { formatter: "{a}", color: s.lead ? lead.color : ink.text, fontWeight: s.lead ? 600 : 400, distance: labelGap, overflow: "break" },
           labelLayout: { moveOverlap: "shiftY" },
         })), ...band(marksOn), ...news(events, type)],
       },
@@ -335,6 +338,7 @@
   }
 
   function bands(data, colors, on) {
+    const led = data.series.some((s) => s.lead); // with a lead, only the lead line gets a margin-of-error band
     return data.series.map((s, i) => ({
       id: `band-${i}`,
       type: "custom",
@@ -344,7 +348,7 @@
       encode: { x: 0, y: [1, 2] },
       data: s.points.map((p) => [p.date, p.estimate - p.moe, p.estimate + p.moe]),
       renderItem: (params, api) => {
-        if (!on || params.dataIndex > 0) return null;
+        if (!on || params.dataIndex > 0 || (led && !s.lead)) return null;
         const bound = (sign) => s.points.map((p) => api.coord([p.date, p.estimate + sign * p.moe]));
         return { type: "polygon", shape: { points: [...bound(1), ...bound(-1).reverse()] }, style: { fill: colors[i], opacity: bandOpacity } };
       },
@@ -398,10 +402,11 @@
     const colors = new Map();
     // The room a value takes past its mark's end is its text's width as drawn, the widest in its column, between two gaps.
     const room = (values) => once(() => valueGap + widest(values, type) + valueGap);
-    const negRoom = room(bars.map((b) => b.neg.value)), posRoom = room(bars.map((b) => b.pos.value));
+    const single = data.single; // each bar is one response, drawn from the baseline, with nothing on the other side
+    const negRoom = single ? () => valueGap : room(bars.map((b) => b.neg.value)), posRoom = room(bars.map((b) => b.pos.value));
     const chipRooms = bars[0].resid.map((_, i) => room(bars.map((b) => b.resid[i].value)));
-    const marks = (on) => [...whiskers(rows, type, on), ...chips(bars[0], rows, colors, type, on, posRoom, chipRooms)];
-    const series = [...stack(bars[0], rows, colors), ...marks(marksOn), ...headings(rows, type, above),
+    const marks = (on) => [...whiskers(rows, type, on, single ? [["pos", 1]] : undefined), ...chips(bars[0], rows, colors, type, on, posRoom, chipRooms)];
+    const series = [...(single ? one(bars[0], rows, colors) : stack(bars[0], rows, colors)), ...marks(marksOn), ...headings(rows, type, above),
       ...(named ? namesAbove(rows, type, above) : [])];
     const most = (f) => Math.max(...bars.map(f));
     const neg = most((b) => b.neg.estimate + b.neg.moe), pos = most((b) => b.pos.estimate + b.pos.moe);
@@ -439,7 +444,7 @@
         },
         tooltip: {
           trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: total, opacity: 0.06 } }, confine: true, ...tip(type),
-          formatter: (items) => items[0].data.b ? barTip(items[0].data.b, colors) : "",
+          formatter: (items) => items[0].data.b ? barTip(items[0].data.b, colors, single) : "",
         },
         series,
       },
@@ -467,9 +472,21 @@
     return series;
   }
 
-  function whiskers(rows, type, on) {
+  // A chart of one response: a bar for it in each row, in the color it has among its question's responses.
+  function one(first, rows, colors) {
+    const r = first.pos;
+    colors.set(r.label, r.side === "resid" ? residual[0] : shade(r.side, r.step));
+    return [{
+      name: r.label, type: "bar", barWidth: bar,
+      itemStyle: { color: colors.get(r.label) },
+      data: rows.map((b) => b.head ? { value: "-" } : { value: b.pos.estimate, b }),
+      markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: ink.baseline, type: "solid", width: 1 }, data: [{ xAxis: 0 }] },
+    }];
+  }
+
+  function whiskers(rows, type, on, ends = [["neg", -1], ["pos", 1]]) {
     const bars = rows.map((b, row) => ({ b, row })).filter((x) => !x.b.head);
-    return [["neg", -1], ["pos", 1]].map(([s, sign]) => ({
+    return ends.map(([s, sign]) => ({
       id: `whisker-${s}`,
       type: "custom", silent: true, z: 5,
       tooltip: { show: false },
@@ -625,10 +642,11 @@
     return [...first.responses, ...first.resid].map((r) => ({ label: r.label, color: colors.get(r.label) }));
   }
 
-  function barTip(b, colors) {
+  function barTip(b, colors, single) {
     const enc = echarts.format.encodeHTML;
     const name = b.item ? `${b.item}: ${b.label}` : b.label;
     const out = [`${enc(name)} (${enc(b.respondents)})`];
+    if (single) return [...out, response(b.pos, colors)].join("<br>");
     for (const s of ["pos", "neg"]) {
       out.push(`${enc(b[s].label)}: ${enc(b[s].text)}`);
       const rs = b.responses.filter((r) => r.side === s);
