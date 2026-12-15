@@ -23,6 +23,9 @@ var Mockups = Page{Path: "/mockups/", Title: "Mock-ups", Document: "mockups", No
 			Banner: All, Response: "Top priority", Sample: "012"},
 		{ID: "coming-whether-we-want-it-or-not-2026-12-15", Title: "Most Americans say AI is coming whether we want it or not", Subtitle: "Share of adults who choose each statement about AI", Form: Ring,
 			Items: []string{"q_agency:response"}, Banner: All, Sample: "012"},
+		{ID: "already-happening-over-time-2026-12-15", Title: "More Americans say loss-of-control is already happening", Subtitle: "All adults: the share who say each development is already here",
+			Measures: []string{"already-unintended", "already-smarter", "already-wmd", "already-breakthroughs"},
+			Banner:   All, Axis: Fitted, Sample: "012"},
 
 		// December 1, 2026
 		{ID: "ai-harms-top-priority-by-party-2026-12-01", Title: "A record share of Americans say AI harms should be a top priority", Subtitle: "Share who say dealing with harms from AI should be a top priority for the government",
