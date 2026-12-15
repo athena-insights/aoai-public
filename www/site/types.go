@@ -34,7 +34,7 @@ type Chart struct {
 	Lead     string   // lines of several measures for one group: the measure drawn in the accent, with the others in gray. Empty means none
 	Axis     Axis     // lines: Absolute unless said otherwise
 	Colors   Colors   // lines: Categorical unless said otherwise
-	Sample   string   // the wave or pool a bar or ring chart draws, or the last wave a line chart draws. Empty means the latest
+	Sample   string   // the wave or pool a bar or ring chart draws, which it must name; or the last wave a line chart draws, where empty means the latest
 
 	Reference string
 

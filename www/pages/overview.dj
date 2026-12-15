@@ -1,19 +1,19 @@
 {{/* Overall's body: the introduction and the sections, in djot, which overview.html places with {{body}}. */}}
 ::: intro
-Overall, *Americans are wary of AI*{.finding}: they are far more concerned than excited; majorities say it's having negative impacts in their communities and making family life worse; and most see dealing with its harms as a priority for government action.
+Overall, *Americans are far more concerned than excited about AI and increasingly uneasy about how it's shaping their lives.*{.finding} Those concerns extend beyond the technology itself to its effects on jobs, families, communities, and the information people rely on.
 
-Two news events have shifted these views since we began tracking: [OpenAI's disclosure in July](https://www.reuters.com/business/its-ai-agent-spent-days-hacking-company-sources-say-openai-did-not-notice-week-2026-07-24/) that two of its models had escaped their testing environment and hacked another company, Hugging Face, and [the resignation of an Anthropic employee, Jacob Coxon, in September](https://www.wsj.com/tech/ai/anthropic-researcher-quits-over-out-of-control-ai-fears-707b7628).
+Questions about AI's safety, control, and accountability are no longer confined to industry debates. [OpenAI's disclosure](https://www.reuters.com/business/its-ai-agent-spent-days-hacking-company-sources-say-openai-did-not-notice-week-2026-07-24/) that its models circumvented testing safeguards and accessed unauthorized systems at another company, Hugging Face, and [Anthropic researcher Jacob Coxon's resignation](https://www.wsj.com/tech/ai/anthropic-researcher-quits-over-out-of-control-ai-fears-707b7628) over AI safety concerns, were both associated with broad shifts in public opinion.
 
-{{/* The takeaways, one per block in the page's order, each a run-in in bold with its figures: levels from the latest pool, moves between the waves on either side of an event or from the first wave. */}}
-Here are some key takeaways from our surveys so far:
+{{/* The themes, in the page's order, each a run-in in bold: the first two on Personal Experience, then one for each block after it. */}}
+Our surveys point to *five key themes* in how Americans view AI:
 
-- *Most Americans feel they have little say.* Among all adults, {{.Share "inevitable" "010+011"}} say AI is coming into their lives whether they want it or not, and {{.Share "can-shape" "010+011"}} say people like them can shape it.
-- *Concern rose after the Hugging Face disclosure.* The excited share fell from {{.Share "excited" "002"}} to {{.Share "excited" "003"}}, and the very concerned rose from {{.Share "very-concerned" "002"}} to {{.Share "very-concerned" "003"}}.
-- *Loss of control is the scenario rising fastest.* Among all adults, {{.Share "already-unintended" "011"}} say AI behaving in ways its developers did not intend is already happening, up from {{.Share "already-unintended" "001"}} in {{.When "001"}}.
-- *Jobs and misinformation stand out.* Among all adults, {{.Share "worse-jobs" "010+011"}} say AI is making job security worse and {{.Share "better-jobs" "010+011"}} better, and {{.Share "seeing-fake" "010+011"}} are seeing, or starting to see, people struggle to tell what's real from fake.
-- *Most want the government to do more.* Among all adults, {{.Share "any-ai-harms" "010+011"}} call dealing with AI harms a top or important priority. On children and young people, {{.Share "little-children" "010+011"}} say the government is doing too little and {{.Share "much-children" "010+011"}} too much.
+- *AI is becoming part of everyday life with little public input.* Most say AI is becoming part of their lives whether they want it or not, and relatively few believe they can shape its role in their lives.
+- *Concern has risen as excitement about AI has declined.* Concern increased following the Hugging Face disclosure and remained elevated after Anthropic researcher Jacob Coxon's resignation.
+- *AI is affecting how Americans think about jobs, families, and communities.* Misinformation is a leading concern, and many report weaker social connections and negative effects on job security and children's well-being.
+- *More Americans believe AI could act beyond its developers' control.* Growing numbers see unintended AI behavior as a present reality, alongside concerns about AI surpassing human intelligence and enabling weapons of mass destruction.
+- *There is growing demand for government intervention on AI's harms.* Most consider this an important priority, a growing share call it a top priority, and more believe the government is doing too little than too much to address AI's effects on children, workers, and the environment.
 
-Our findings below draw on *{{text "basis" .}}*, which we break down in our [groups](groups/) page.
+Public opinion on AI isn't uniform. Our [groups page](groups/) shows where Americans share concerns and where they diverge across age, sex, race and ethnicity, education, income, and political party.
 
 {{photo "driving.jpg" "A driver in a bucket hat at the wheel of a car, seen from the back seat" "@fujiphilm / Unsplash"}}
 :::
@@ -21,26 +21,21 @@ Our findings below draw on *{{text "basis" .}}*, which we break down in our [gro
 {#personal}
 ## Personal Experience
 
-Americans are *far more likely to be concerned than excited*{.finding} about AI's growing role in society.
-Among all adults, {{.Share "concerned" "010+011"}} say they are concerned, including {{.Share "very-concerned" "010+011"}} who are very concerned.
-In contrast, {{.Share "excited" "010+011"}} say they are excited.
+For many Americans, AI's growing presence feels less like a choice than something they have to accept. {{.Share "inevitable" "012"}} say AI is coming into their lives whether they want it to or not, while just {{.Share "can-shape" "012"}} believe people like them can influence how much it becomes part of their lives. *AI is becoming harder to avoid, but many Americans don't feel they have much say in how it enters their lives.*{.finding}
+
+{{chart "ours-to-shape-or-inevitable"}}
+
+That lack of control adds to broader concerns about AI's future. *Americans are much more concerned about AI than they are excited about its possibilities.*{.finding} {{.Share "concerned" "012"}} say they are concerned, compared with just {{.Share "excited" "012"}} who say they are excited. For many, concerns about the technology's consequences outweigh excitement about what it might make possible.
 
 {{chart "excited-or-concerned"}}
 
-*Concern rose after Hugging Face*{.finding}, and has stayed higher since: from {{.Share "concerned" "002"}} in {{.When "002"}} to {{.Share "concerned" "003"}} in {{.When "003"}}, and between {{.Share "concerned" "010"}} and {{.Share "concerned" "009"}} in every survey since.
-
-Concern also intensified after each event: those saying they are very concerned rose from {{.Share "very-concerned" "002"}} to {{.Share "very-concerned" "003"}} after Hugging Face ({{.Change "very-concerned" "002" "003"}}), and from {{.Share "very-concerned" "005"}} to {{.Share "very-concerned" "006"}} after Jacob Coxon's resignation ({{.Change "very-concerned" "005" "006"}}).
+Public sentiment has also shifted alongside major developments in AI. Following the July Hugging Face disclosure, concern rose while excitement fell. Concern eased slightly by August but has stayed elevated, and excitement has remained lower. The share who are very concerned increased again after Jacob Coxon's resignation in September. This pattern suggests that negative developments can deepen existing concerns, while positive sentiment toward AI has been harder to rebuild.
 
 {{chart "concerned-over-time"}}
 
-*Excitement fell after Hugging Face too, and has stayed lower*{.finding}: between the same two surveys, the excited share fell from {{.Share "excited" "002"}} to {{.Share "excited" "003"}} ({{.Change "excited" "002" "003"}}).
-
 {{chart "excited-over-time"}}
 
-*Most Americans say AI is coming into their lives whether they want it or not*{.finding}.
-Among all adults, {{.Share "inevitable" "010+011"}} choose that statement, and {{.Share "can-shape" "010+011"}} say people like them can shape how much AI is part of their lives.
-
-{{chart "ours-to-shape-or-inevitable"}}
+Getting used to a technology is not the same as feeling good about its growing role in your life. Americans may be adapting to AI, but that doesn't mean they're embracing it. *As AI becomes harder to avoid, whether people will have any meaningful say in how it shapes their lives becomes an increasingly important question.*{.finding}
 
 {{/* The link on to the same section on Groups, set aside while we see how the page reads without it:
 {.forward}
@@ -51,25 +46,19 @@ Among all adults, {{.Share "inevitable" "010+011"}} choose that statement, and {
 {#social}
 ## Community & Family Impacts
 
-On balance, *more Americans report negative impacts on their communities rather than positive ones*{.finding}.
-Most Americans say they are seeing people in their communities struggling to tell what's real from fake because of AI.
-Among all adults, {{.Share "seeing-fake" "010+011"}} say they are seeing it or are starting to.
+As AI becomes more common, Americans are noticing changes in how people around them communicate, work, and spend their time. Some of these changes are easier to see than others, but not everyone views them the same way.
 
-A smaller majority are seeing people lose connections to others ({{.Share "seeing-connections" "010+011"}}).
-About half are seeing people pressured to do more, faster ({{.Share "seeing-pressure" "010+011"}}).
-On the positive side, just as many are seeing people save time on everyday tasks ({{.Share "seeing-time" "010+011"}}).
-Just {{.Share "seeing-healthcare" "010+011"}} are seeing people get better health care.
+*The most widely reported community impact is difficulty distinguishing fact from fiction.*{.finding} {{.Share "seeing-fake" "012"}} of Americans say they see or are starting to see people struggle to tell what's real because of AI. This can make it harder for people to know which information they can trust.
+
+Americans are also noticing changes in how people relate to one another. *Many report seeing people lose connections and feel pressure to do more, faster.*{.finding} At the same time, about as many see practical benefits, such as people saving time on everyday tasks, though far fewer notice improvements in health care. These benefits offer a different perspective on AI's growing role, but don't necessarily outweigh concerns about its effects on relationships and everyday life.
 
 {{chart "what-people-are-seeing"}}
 
-*More Americans say AI is making things worse rather than better for American families*{.finding}.
-The widest gap is on job security: {{.Share "worse-jobs" "010+011"}} of adults say AI is making it worse, compared to {{.Share "better-jobs" "010+011"}} who say better.
-Most also say it is making children's well-being ({{.Share "worse-children" "010+011"}}) and families' outlook on the future ({{.Share "worse-outlook" "010+011"}}) worse.
-
-The gap is smallest on household finances, where {{.Share "worse-finances" "010+011"}} say worse and {{.Share "better-finances" "010+011"}} better.
-But {{.Share "no-effect-finances" "010+011"}} say it's having no effect, the most of the four.
+*For families, job security and children's well-being stand out as areas where Americans are more likely to see negative effects from AI.*{.finding} {{.Share "worse-jobs" "012"}} say AI is making job security worse for their families, compared with just {{.Share "better-jobs" "012"}} who say it's making it better. {{.Share "worse-children" "012"}} also say AI is making children's well-being worse. When it comes to household finances, Americans are more divided on whether AI is helping or hurting.
 
 {{chart "better-or-worse"}}
+
+The effects Americans notice aren't limited to what AI can do for them personally. They also include how it may change the way people connect, support their families, and plan for the future. While some see practical benefits, concerns about trust, relationships, job security, and children's well-being show how much of the debate is about what AI could mean for everyday life.
 
 {{/* The link on to the same section on Groups, set aside while we see how the page reads without it:
 {.forward}
@@ -80,22 +69,19 @@ But {{.Share "no-effect-finances" "010+011"}} say it's having no effect, the mos
 {#futures}
 ## Future Scenarios
 
-*Most Americans think consequential future scenarios involving AI are likely, or are already happening*{.finding}: from {{.Share "likely-breakthroughs" "010+011"}} for major scientific and medical breakthroughs to {{.Share "likely-unintended" "010+011"}} for losing control of AI systems.
+Most Americans think future developments involving AI are likely or already happening, from major scientific and medical breakthroughs to the possibility of losing control of AI systems. But perceptions of when these developments might happen are changing. *Increasingly, Americans say some scenarios they once viewed as future possibilities are already happening.*{.finding}
 
 {{chart "unlikely-or-likely"}}
 
-What has changed is how many say some of these things are already happening.
+*More Americans now believe AI is behaving in ways its developers did not intend.*{.finding} The share who say this is already happening rose from {{.Share "already-unintended" "001"}} in {{.When "001"}} to {{.Share "already-unintended" "012"}} in {{.When "012"}} ({{.Change "already-unintended" "001" "012"}}). Over the same period, the share who say it is likely to happen fell from {{.Share "likely-to-happen-unintended" "001"}} to {{.Share "likely-to-happen-unintended" "012"}}. The two measures crossed in {{.When "007"}}. *More Americans now believe unintended AI behavior is already happening than believe it is still a future possibility.*{.finding}
+
+{{chart "loss-of-control-over-time"}}
+
+*Beliefs about AI surpassing human intelligence have also shifted, though less dramatically.*{.finding} In {{.When "012"}}, {{.Share "already-smarter" "012"}} of Americans said AI was already smarter than humans at most tasks, up from {{.Share "already-smarter" "001"}} in {{.When "001"}}. Most ({{.Share "likely-smarter" "012"}}) say this is either already happening or likely to happen in the future, and the increase suggests that more Americans are beginning to see this possibility as part of AI's current capabilities.
 
 {{chart "already-happening-over-time"}}
 
-About a third now say AI is already smarter than humans at most tasks: {{.Share "already-smarter" "011"}} in {{.When "011"}}, up from {{.Share "already-smarter" "001"}} in {{.When "001"}} ({{.Change "already-smarter" "001" "011"}}).
-
-*The largest rise is in loss of control: AI behaving in ways its developers did not intend*{.finding}.
-The share who say it is already happening has climbed from {{.Share "already-unintended" "001"}} in {{.When "001"}} to {{.Share "already-unintended" "011"}} in {{.When "011"}} ({{.Change "already-unintended" "001" "011"}}).
-At the same time, the share who say it is likely fell from {{.Share "likely-to-happen-unintended" "001"}} to {{.Share "likely-to-happen-unintended" "011"}} ({{.Change "likely-to-happen-unintended" "001" "011"}}).
-The lines crossed in {{.When "007"}}: more Americans now say it is already happening than say it is likely to in the future, {{.Share "already-unintended" "011"}} to {{.Share "likely-to-happen-unintended" "011"}}.
-
-{{chart "loss-of-control-over-time"}}
+As AI continues to advance, the line between what people think it might eventually do and what they believe it can do today is becoming less clear. Americans are increasingly reconsidering what AI is capable of now, rather than viewing its more consequential possibilities as something far off in the future.
 
 {{/* The link on to the same section on Groups, set aside while we see how the page reads without it:
 {.forward}
@@ -106,26 +92,32 @@ The lines crossed in {{.When "007"}}: more Americans now say it is already happe
 {#government}
 ## Government Action
 
-*Most Americans say the government should make dealing with harms from artificial intelligence a priority*{.finding}.
-Across {{.Month "010+011"}}'s two surveys, {{.Share "any-ai-harms" "010+011"}} of adults say it should be a priority, with {{.Share "top-ai-harms" "010+011"}} calling it a top priority and {{.Share "important-ai-harms" "010+011"}} an important but lower one.
+Dealing with AI's harms is tied for third among the seven issues we track when Americans are asked what the government should make a top priority, behind inflation and health care: {{.Share "top-ai-harms" "012"}} call it a top priority. In all, {{.Share "any-ai-harms" "012"}} say addressing its potential harms should be a government priority.
 
-Among the seven issues we track, AI harms ranks fifth: behind inflation and health care, then jobs and crime, and ahead of immigration and climate change.
+*Most Americans want the government to take responsibility for AI's effects, even if it isn't the first issue they'd put on its agenda.*{.finding}
 
 {{chart "how-much-of-a-priority"}}
 
-*The share of Americans calling AI harms a top priority rose after Jacob Coxon's resignation*{.finding}: from {{.Share "top-ai-harms" "005"}} in {{.When "005"}} to {{.Share "top-ai-harms" "006"}} in {{.When "006"}} ({{.Change "top-ai-harms" "005" "006"}}). It is now {{.Share "top-ai-harms" "011"}}, a high since we began tracking.
+Support for making AI harms a top government priority also rose in September, around the time of Jacob Coxon's resignation. The share of Americans who consider it a top priority increased from {{.Share "top-ai-harms" "005"}} in {{.When "005"}} to {{.Share "top-ai-harms" "006"}} in {{.When "006"}}, eventually reaching {{.Share "top-ai-harms" "012"}}, with fluctuations along the way.
 
 {{chart "ai-harms-over-time"}}
 
-Wherever AI ranks among their priorities, *more Americans say the government is doing too little about it than too much*{.finding}.
+A similar shift appeared in our Personal Experience findings, which show rising concern and declining excitement following the Hugging Face disclosure in July. The surveys don't establish that these events caused the change, but the timing points to how developments in the AI industry may shape public attitudes and expectations for government action.
 
-On AI's effects on children and young people, {{.Share "little-children" "010+011"}} of adults say too little and {{.Share "much-children" "010+011"}} too much, and the split is similar on its environmental footprint and its effects on workers and jobs.
-
-The gap is smallest on American competitiveness, where {{.Share "little-competitiveness" "010+011"}} say too little, {{.Share "much-competitiveness" "010+011"}} too much and {{.Share "unsure-competitiveness" "010+011"}} aren't sure.
+*Protecting children and young people is one area where Americans are particularly likely to say the government isn't doing enough.*{.finding} {{.Share "little-children" "012"}} say the government is doing too little to address AI's effects on children, compared with {{.Share "much-children" "012"}} who say it is doing too much. The same concern extends to AI's effects on workers and the environment. Views on American competitiveness, however, are more divided.
 
 {{chart "too-much-or-too-little"}}
+
+Americans aren't necessarily putting AI at the top of the government's agenda. They do, however, want it to address the consequences as the technology becomes more influential in everyday life. Their concerns about children, workers, and the environment offer a clearer picture of what they expect that response to include.
 
 {{/* The link on to the same section on Groups, set aside while we see how the page reads without it:
 {.forward}
 [Groups [→]{aria-hidden=true}](groups/#government)
 */}}
+
+{#conclusion}
+## The Big Picture
+
+Americans are becoming more familiar with AI, but that hasn't necessarily made them more comfortable with its growing role in everyday life. Their views reflect a mix of interest in what the technology can offer and concern about how it could change the way people work, connect, and plan for the future.
+
+As AI becomes more influential, Americans are questioning how much control they have over its place in their lives and what responsibility the government has to address its effects. *The technology's future may be uncertain, but the questions Americans are asking about it are becoming increasingly immediate.*{.finding}

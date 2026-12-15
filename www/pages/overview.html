@@ -1,7 +1,7 @@
 {{define "content"}}
 {{- /*
-	The page opens as a landing page: a headline and its deck, the latest survey's dateline, the press mentions and the newsletter, then the contents strip.
-	The rest of the introduction follows the strip, a lede first, and closes with the basis, the data the findings draw on.
+	The page opens as a landing page: a headline and its deck, the data to date, the latest survey's dateline, the press mentions and the newsletter, then the contents strip.
+	The rest of the introduction follows the strip: a lede, then the themes, and a line on to Groups.
 	The headline's last word is highlighted, its band drawn as the page loads; the span carries no meaning, so the heading reads as written.
 */}}
 <header>
@@ -14,6 +14,7 @@
 			We run a biweekly tracking survey, fielded by NORC at the University of Chicago.
 		</p>
 	</hgroup>
+	<p class="basis">To date we have conducted {{template "basis" .}}.</p>
 	{{template "dateline" .}}
 	{{- /*
 		Outlets that have covered the survey, each logo cleared with its outlet. Each links to the outlet's homepage, in a new tab and with no arrow, as the footer's partners' logos do.
@@ -41,6 +42,7 @@
 		<li><a href="#social">Community &amp; Family Impacts</a></li>
 		<li><a href="#futures">Future Scenarios</a></li>
 		<li><a href="#government">Government Action</a></li>
+		<li><a href="#conclusion">The Big Picture</a></li>
 	</ol>
 </nav>
 {{body}}

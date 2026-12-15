@@ -53,6 +53,8 @@
 	hgroup > p, .intro > p:first-child { font-size: var(--step-2); }
 	hgroup > p { max-width: var(--measure); margin-inline: auto; }   /* the deck at the prose's measure, inside the wide column the headline takes */
 	hgroup ~ dl { justify-self: center; }
+	main > header > p.basis { font-size: var(--step-0); color: var(--ink-2); }   /* the data to date, set as the dateline below it is */
+	hgroup ~ p.basis { text-align: center; text-wrap: balance; }
 	main > header > aside p { color: var(--ink-2); }
 	main > header > aside > a { padding: var(--space-00) var(--space-1); background: var(--ink-2); color: var(--paper-2); font-weight: bold; text-decoration: none; }   /* the text in the band's own paper, as if punched out of it */
 	@media (hover: hover) {

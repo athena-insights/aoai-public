@@ -536,15 +536,12 @@ func (r *resolver) roster(mockups bool) (waves, pools []*sample) {
 	return r.waves, r.pools
 }
 
-// barSample is the wave or pool a bar or ring chart draws: the latest pool
-// in the page's roster, unless the chart names one.
+// barSample is the wave or pool a bar or ring chart draws, which the chart names:
+// one of the page's roster.
 func (r *resolver) barSample(sc site.Chart, mockups bool) (*sample, error) {
 	waves, pools := r.roster(mockups)
 	if sc.Sample == "" {
-		if len(pools) == 0 {
-			return nil, fmt.Errorf("chart %q: the roster has no pools, so the chart must name its sample", sc.ID)
-		}
-		return pools[len(pools)-1], nil
+		return nil, fmt.Errorf("chart %q: a bar or ring chart must name its sample, a wave or a pool", sc.ID)
 	}
 	all := slices.Concat(waves, pools)
 	i := slices.IndexFunc(all, func(s *sample) bool { return s.id == sc.Sample })
