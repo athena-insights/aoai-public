@@ -2,7 +2,7 @@ MKSHELL=rc
 DICTS=dicts
 ROLLUPS=rollups
 
-WAVES=001 002 003 004 005 006 007 008 009 010 011 012
+WAVES=001 002 003 004 005 006 007 008 009 010 011 012 013
 
 # Every two adjacent waves make a pool, named by its members, under pooled/.
 POOLS=`{echo $WAVES | u awk '{for(i=1;i<NF;i++) print $i"+"$(i+1)}'}
@@ -36,6 +36,8 @@ RAW_011=011/raws/OmnibusW2_Nov2026_ATHENA_updated/OmnibusW2_Nov2026_ATHENA.csv
 CODEBOOK_011=011/raws/OmnibusW2_Nov2026_ATHENA_updated/OmnibusW2_Nov2026__ATHENA_Codebook.xlsx
 RAW_012=012/raws/OmnibusW1_Dec2026_ATHENA/OmnibusW1_Dec2026_ATHENA.csv
 CODEBOOK_012=012/raws/OmnibusW1_Dec2026_ATHENA/OmnibusW1_Dec2026_Athena_Codebook.xlsx
+RAW_013=013/raws/OmnibusW2_Dec2026_ATHENA/OmnibusW2_Dec2026_ATHENA.csv
+CODEBOOK_013=013/raws/OmnibusW2_Dec2026_ATHENA/OmnibusW2_Dec2026_ATHENA_Codebook.xlsx
 
 001/codebook.tsv: $CODEBOOK_001 codebook.R
 	u Rscript codebook.R --xlsx $CODEBOOK_001 --tsv $target
@@ -72,6 +74,9 @@ CODEBOOK_012=012/raws/OmnibusW1_Dec2026_ATHENA/OmnibusW1_Dec2026_Athena_Codebook
 
 012/codebook.tsv: $CODEBOOK_012 codebook.R
 	u Rscript codebook.R --xlsx $CODEBOOK_012 --tsv $target
+
+013/codebook.tsv: $CODEBOOK_013 codebook.R
+	u Rscript codebook.R --xlsx $CODEBOOK_013 --tsv $target
 
 001/$ROLLUPS/responses.tsv: $RAW_001 001/codebook.tsv 001/responses.sql responses.rc
 	mkdir -p 001/$ROLLUPS
@@ -120,6 +125,10 @@ CODEBOOK_012=012/raws/OmnibusW1_Dec2026_ATHENA/OmnibusW1_Dec2026_Athena_Codebook
 012/$ROLLUPS/responses.tsv: $RAW_012 012/codebook.tsv 012/responses.sql responses.rc
 	mkdir -p 012/$ROLLUPS
 	rc ./responses.rc 012 $RAW_012 $target
+
+013/$ROLLUPS/responses.tsv: $RAW_013 013/codebook.tsv 013/responses.sql responses.rc
+	mkdir -p 013/$ROLLUPS
+	rc ./responses.rc 013 $RAW_013 $target
 
 # The rollups. The pattern matches a numbered directory only, so that a pool's rollups/
 # does not match this rule.
