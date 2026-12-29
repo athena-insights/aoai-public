@@ -20,7 +20,7 @@ Age shapes not only how Americans feel about AI, but also which effects they not
 
 {{chart "excited-or-concerned-by-age"}}
 
-*Older Americans are more likely to feel that AI is becoming part of their lives without their input.*{.finding} {{.GroupShare "age=65+" "inevitable" "011+012"}} of adults 65 and older say AI is coming whether they want it or not, compared with {{.GroupShare "age=18-34" "inevitable" "011+012"}} of those 18 to 34. Older adults are also less likely to believe they can influence the technology's role in their lives. For them, AI's growing presence comes with a stronger sense that its development is happening beyond their control.
+*Older Americans are more likely to feel that AI is becoming part of their lives without their input.*{.finding} {{.GroupShare "age=65+" "inevitable" "012+013"}} of adults 65 and older say AI is coming whether they want it or not, compared with {{.GroupShare "age=18-34" "inevitable" "012+013"}} of those 18 to 34. Older adults are also less likely to believe they can influence the technology's role in their lives. For them, AI's growing presence comes with a stronger sense that its development is happening beyond their control.
 
 {{chart "ours-to-shape-or-inevitable-by-age"}}
 
@@ -32,7 +32,7 @@ The two groups also have different expectations for what AI might become. Younge
 
 {{chart "unlikely-or-likely-by-age"}}
 
-*Older Americans are also more likely to see addressing AI's potential harms as an important government priority.*{.finding} {{.GroupShare "age=65+" "any-ai-harms" "011+012"}} of adults 65 and older consider it a top or important priority, compared with {{.GroupShare "age=18-34" "any-ai-harms" "011+012"}} of those 18 to 34.
+*Older Americans are also more likely to see addressing AI's potential harms as an important government priority.*{.finding} {{.GroupShare "age=65+" "any-ai-harms" "012+013"}} of adults 65 and older consider it a top or important priority, compared with {{.GroupShare "age=18-34" "any-ai-harms" "012+013"}} of those 18 to 34.
 
 {{chart "ai-harms-by-age"}}
 
@@ -49,15 +49,15 @@ Both groups' support for making AI's harms a top priority has shifted over time,
 
 Women and men share many views about AI, but they're not always equally enthusiastic about its growing role in everyday life.
 
-*Women are more likely to express concern about AI, while men are more likely to feel excited about it.*{.finding} {{.GroupShare "sex=Female" "very-concerned" "011+012"}} of women say they're very concerned, compared with {{.GroupShare "sex=Male" "very-concerned" "011+012"}} of men.
+*Women are more likely to express concern about AI, while men are more likely to feel excited about it.*{.finding} {{.GroupShare "sex=Female" "very-concerned" "012+013"}} of women say they're very concerned, compared with {{.GroupShare "sex=Male" "very-concerned" "012+013"}} of men.
 
 {{chart "excited-or-concerned-by-sex"}}
 
-Those differences become more apparent when looking at AI's effects on family life. *Women are more likely than men to say AI is making things worse across all four measures we track.*{.finding} The largest gaps concern families' outlook on the future and children's well-being. This points to a broader difference in how women and men view the technology's potential effects on their families.
+Those differences become more apparent when looking at AI's effects on family life. *Women are more likely than men to say AI is making things worse on three of the four measures we track.*{.finding} The largest gaps concern families' outlook on the future and children's well-being, while views on job security are closer. This points to a broader difference in how women and men view the technology's potential effects on their families.
 
 {{chart "better-or-worse-by-sex"}}
 
-On what AI might make possible, however, their views are closer: men are somewhat more likely to expect major scientific and medical breakthroughs from AI. Women, for their part, are more likely to consider addressing AI's harms a government priority.
+On what AI might make possible, however, their views are closer, with one exception: men are more likely to expect major scientific and medical breakthroughs from AI. Women, for their part, are more likely to call addressing AI's harms a top government priority.
 
 *Women and men don't disagree on everything about AI, but their differences are most apparent when considering its effects on everyday life.*{.finding} Their views are more closely aligned on what the technology might make possible.
 
@@ -70,7 +70,7 @@ White adults are more likely to express concern about AI than Black and Hispanic
 
 {{chart "excited-or-concerned-by-race"}}
 
-*White adults are more likely to say AI is making job security worse.*{.finding} {{.GroupShare "eth=White, non-Hispanic" "worse-jobs" "011+012"}} say so, compared with {{.GroupShare "eth=Black, non-Hispanic" "worse-jobs" "011+012"}} of Black adults and {{.GroupShare "eth=Hispanic" "worse-jobs" "011+012"}} of Hispanic adults. Black and Hispanic adults, meanwhile, are more likely to see positive effects on employment.
+*White adults are more likely to say AI is making job security worse.*{.finding} {{.GroupShare "eth=White, non-Hispanic" "worse-jobs" "012+013"}} say so, compared with {{.GroupShare "eth=Black, non-Hispanic" "worse-jobs" "012+013"}} of Black adults and {{.GroupShare "eth=Hispanic" "worse-jobs" "012+013"}} of Hispanic adults. Black and Hispanic adults, meanwhile, are more likely to see positive effects on employment.
 
 {{chart "better-or-worse-by-race"}}
 
@@ -97,7 +97,7 @@ College graduates and higher earners are more likely to see AI saving people tim
 
 {{chart "saving-time-by-education-and-income"}}
 
-The same pattern appears in views of the workplace. *College graduates and higher earners are more likely to say AI is making job security worse.*{.finding} Among graduates, {{.GroupShare "educ=BA+" "worse-jobs" "011+012"}} say the technology is having a negative effect on job security, compared with {{.GroupShare "educ=HS or less" "worse-jobs" "011+012"}} of those with a high school education or less. Views on household finances, however, differ little by education, though lower earners are more likely to say AI is making them worse.
+The same pattern appears in views of the workplace. *College graduates and higher earners are more likely to say AI is making job security worse.*{.finding} Among graduates, {{.GroupShare "educ=BA+" "worse-jobs" "012+013"}} say the technology is having a negative effect on job security, compared with {{.GroupShare "educ=HS or less" "worse-jobs" "012+013"}} of those with a high school education or less. Views on household finances, however, differ little by education, though lower earners are more likely to say AI is making them worse.
 
 {{chart "job-security-by-education-and-income"}}
 
@@ -126,7 +126,7 @@ The parties also differ in how they see AI affecting family life. Democrats are 
 
 {{chart "better-or-worse-by-party"}}
 
-*Concern about AI behaving in ways its developers didn't intend is shared across party lines.*{.finding} {{.GroupShare "party=Democrat" "likely-unintended" "011+012"}} of Democrats and {{.GroupShare "party=Republican" "likely-unintended" "011+012"}} of Republicans say this is likely or already happening.
+*Concern about AI behaving in ways its developers didn't intend is shared across party lines.*{.finding} {{.GroupShare "party=Democrat" "likely-unintended" "012+013"}} of Democrats and {{.GroupShare "party=Republican" "likely-unintended" "012+013"}} of Republicans say this is likely or already happening.
 
 {{chart "loss-of-control-by-party"}}
 
