@@ -11,6 +11,13 @@ package site
 // a wave before the rest of the site shows it.
 var Mockups = Page{Path: "/mockups/", Title: "Mock-ups", Document: "mockups", NoIndex: true, Mockups: true,
 	Charts: []Chart{
+		// December 29, 2026
+		{ID: "ai-harms-top-priority-by-party-2026-12-29", Title: "Half of Americans say AI harms should be a top priority", Subtitle: "Share who say dealing with harms from AI should be a top priority for the government",
+			Measures: []string{"top-ai-harms"}, Banner: DemsReps, Axis: Fitted, Reference: "total", Sample: "013"},
+		{ID: "already-happening-over-time-2026-12-29", Title: "Nearly four in ten Americans say AI is already smarter than humans", Subtitle: "All adults: the share who say each development is already here",
+			Measures: []string{"already-unintended", "already-smarter", "already-wmd", "already-breakthroughs"},
+			Banner:   All, Axis: Fitted, Lead: "already-smarter", Sample: "013"},
+
 		// December 15, 2026
 		{ID: "very-concerned-by-party-2026-12-15", Title: "About a third of Americans are very concerned about AI", Subtitle: "Share who say they are very concerned about AI's growing role in society",
 			Measures: []string{"very-concerned"}, Banner: DemsReps, Axis: Fitted, Reference: "total", Sample: "012"},
